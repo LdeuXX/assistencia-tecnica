@@ -45,4 +45,4 @@ Route::resource('clientes', ClienteController::class)->except('show');
 // Route::resource('tecnicos', TecnicoController::class)->except('show');
 
 // Vinícius (o plural "ordens" precisa do parameters(), senão o Laravel erra o singular)
-// Route::resource('ordens', OrdemServicoController::class)->parameters(['ordens' => 'ordem']);
+Route::resource('ordens', OrdemServicoController::class)->parameters(['ordens' => 'ordem']);
