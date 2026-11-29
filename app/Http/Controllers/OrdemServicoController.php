@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\OrdemServico;
 use Illuminate\Http\Request;
 
 /**
@@ -29,7 +30,19 @@ use Illuminate\Http\Request;
  */
 class OrdemServicoController extends Controller
 {
-    public function index(Request $request) { abort(501, 'Ordens de Serviço ainda não implementado.'); }
+    public function index(Request $request)
+    {
+        $status = $request->input('status');
+
+        $ordens = OrdemServico::query()
+            ->with(['cliente', 'aparelho', 'tecnico', 'servicos'])
+            ->when($status, fn ($query) => $query->where('status', $status))
+            ->orderByDesc('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('ordens.index', compact('ordens', 'status'));
+    }
 
     public function create() { abort(501); }
 
