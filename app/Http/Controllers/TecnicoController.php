@@ -2,28 +2,77 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tecnico;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 
-/**
- * TODO (Inacio): CRUD de Técnicos. Use o ClienteController como modelo.
- *
- * Campos: nome (obrigatório), telefone (opcional), especialidade (opcional).
- * Dicas:
- *  - Ao excluir, bloqueie se $tecnico->ordensServico()->exists()
- *  - Crie as views em resources/views/tecnicos/ (index.blade.php e form.blade.php)
- *  - Depois, descomente a linha de tecnicos em routes/web.php
- */
 class TecnicoController extends Controller
 {
-    public function index(Request $request) { abort(501, 'Técnicos ainda não implementado.'); }
+    public function index(Request $request)
+    {
+        $busca = $request->input('busca');
 
-    public function create() { abort(501); }
+        $tecnicos = Tecnico::query()
+            ->when($busca, function ($query) use ($busca) {
+                $query->where('nome', 'like', "%{$busca}%")
+                      ->orWhere('especialidade', 'like', "%{$busca}%");
+            })
+            ->orderBy('nome')
+            ->paginate(10)
+            ->withQueryString();
 
-    public function store(Request $request) { abort(501); }
+        return view('tecnicos.index', compact('tecnicos', 'busca'));
+    }
 
-    public function edit($id) { abort(501); }
+    public function create()
+    {
+        return view('tecnicos.form', ['tecnico' => new Tecnico()]);
+    }
 
-    public function update(Request $request, $id) { abort(501); }
+    public function store(Request $request)
+    {
+        $dados = $request->validate($this->regras());
 
-    public function destroy($id) { abort(501); }
+        Tecnico::create($dados);
+
+        return redirect()->route('tecnicos.index')
+            ->with('sucesso', 'Técnico cadastrado com sucesso!');
+    }
+
+    public function edit(Tecnico $tecnico)
+    {
+        return view('tecnicos.form', compact('tecnico'));
+    }
+
+    public function update(Request $request, Tecnico $tecnico)
+    {
+        $dados = $request->validate($this->regras());
+
+        $tecnico->update($dados);
+
+        return redirect()->route('tecnicos.index')
+            ->with('sucesso', 'Técnico atualizado com sucesso!');
+    }
+
+    public function destroy(Tecnico $tecnico)
+    {
+        try {
+            $tecnico->delete();
+
+            return redirect()->route('tecnicos.index')
+                ->with('sucesso', 'Técnico excluído com sucesso!');
+        } catch (QueryException $e) {
+            return redirect()->route('tecnicos.index')
+                ->with('erro', 'Não é possível excluir: o técnico possui ordens de serviço vinculadas.');
+        }
+    }
+
+    private function regras(): array
+    {
+        return [
+            'nome' => ['required', 'string', 'max:120'],
+            'telefone' => ['nullable', 'string', 'max:20'],
+            'especialidade' => ['nullable', 'string', 'max:80'],
+        ];
+    }
 }
