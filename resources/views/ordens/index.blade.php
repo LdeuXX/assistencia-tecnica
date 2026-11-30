@@ -8,7 +8,6 @@
         <a href="{{ route('ordens.create') }}" class="btn btn-primary">Nova ordem</a>
     </div>
 
-    {{-- Filtro por status (GET /ordens?status=aberta) --}}
     <form method="GET" action="{{ route('ordens.index') }}" class="row g-2 mb-3">
         <div class="col-md-4">
             <select name="status" class="form-select">
@@ -47,7 +46,6 @@
                             <td>{{ $ordem->tecnico->nome }}</td>
                             <td>{{ $ordem->data_entrada->format('d/m/Y') }}</td>
                             <td>
-                                {{-- Mudança de cor dos status --}}
                                 @php
                                     $cor = match ($ordem->status) {
                                         'aberta' => 'primary',
