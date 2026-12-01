@@ -38,7 +38,7 @@ Route::get('/', function () {
 Route::resource('clientes', ClienteController::class)->except('show');
 
 // Cristiano
-// Route::resource('aparelhos', AparelhoController::class)->except('show');
+Route::resource('aparelhos', AparelhoController::class)->except('show');
 
 // Inacio
 Route::resource('servicos', ServicoController::class)->except('show');
