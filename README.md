@@ -69,12 +69,12 @@ Acesse http://127.0.0.1:8000
 
 ## Fluxo de trabalho no Git
 
-1. `git pull origin main` antes de começar.
+1. `git pull origin master` antes de começar.
 2. Crie a sua branch: `git checkout -b feature/aparelhos`
 3. Trabalhe só nos seus arquivos (seu controller, suas views e a sua linha em `routes/web.php`).
 4. Faça commits pequenos: `git add .` e `git commit -m "Aparelhos: lista e cadastro"`
 5. Envie a branch: `git push origin feature/aparelhos`
-6. No GitHub, abra um **Pull Request** para a `main`.
+6. No GitHub, abra um **Pull Request** para a `master`.
 7. **Outra pessoa do grupo revisa e faz o merge** (ninguém aprova o próprio PR). Assim todo mundo lê o código dos outros.
 
 Se mudarem as migrations ou os models, avise no grupo antes.
