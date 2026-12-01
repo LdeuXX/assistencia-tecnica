@@ -37,7 +37,7 @@ Documento de andamento. Quem retomar o trabalho (pessoa ou outro chat) lê este 
 
 - [x] **0. Prova visual:** tokens, `bancada.css`, mocks de Home, lista e formulário (desktop e celular)
 - [x] **1. Fundação:** `layouts/app.blade.php` com `bancada.css`, Bootstrap local, nav flutuante, alertas, skip link. Todas as telas mudam de cara (verificado com as views reais, 12 telas, 1440 e 390, sem overflow)
-- [ ] **2. Home:** hero com a etiqueta da última OS, blocos de resumo, últimas ordens (4 linhas). Precisa de pequenas consultas extras na rota `/`
+- [x] **2. Home:** hero com a etiqueta da última OS (clicável, 3 estados: em curso, concluída, cancelada, e vazio), bloco de ordens por status, resumo, últimas 4 ordens. A rota `/` ganhou 2 consultas (contagem por status e últimas 4 com relações)
 - [ ] **3. Listas:** Clientes, Aparelhos, Serviços, Técnicos. Componentes `<x-ui...>`, estados vazios, versão mobile em cartões (hoje a tabela rola na horizontal no celular)
 - [ ] **4. Formulários:** 4 formulários no padrão `.bn-group`, `.seg` para o tipo do aparelho
 - [ ] **5. Ordens de Serviço:** lista com chips LED e filtro, detalhes em formato de ficha (`.ticket`), formulário com resumo e total ao vivo

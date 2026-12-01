@@ -10,18 +10,33 @@ use App\Models\Cliente;
 use App\Models\OrdemServico;
 use App\Models\Servico;
 use App\Models\Tecnico;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-// Página inicial com os totais do sistema.
+// Página inicial: resumo do sistema e as últimas ordens de serviço.
 Route::get('/', function () {
+    // Quantas ordens há em cada status (['aberta' => 3, 'concluida' => 6, ...]).
+    $porStatus = OrdemServico::select('status', DB::raw('count(*) as total'))
+        ->groupBy('status')
+        ->pluck('total', 'status');
+
+    // As 4 últimas ordens; a primeira vira a "etiqueta" em destaque.
+    $ultimas = OrdemServico::with(['cliente', 'aparelho', 'tecnico', 'servicos'])
+        ->latest('id')
+        ->take(4)
+        ->get();
+
     return view('home', [
         'totais' => [
-            'Clientes' => Cliente::count(),
-            'Aparelhos' => Aparelho::count(),
-            'Serviços' => Servico::count(),
-            'Técnicos' => Tecnico::count(),
-            'Ordens de serviço' => OrdemServico::count(),
+            'clientes' => Cliente::count(),
+            'aparelhos' => Aparelho::count(),
+            'servicos' => Servico::count(),
+            'tecnicos' => Tecnico::count(),
         ],
+        'porStatus' => $porStatus,
+        'totalOrdens' => $porStatus->sum(),
+        'ultimas' => $ultimas,
+        'ultima' => $ultimas->first(),
     ]);
 })->name('home');
 

@@ -192,7 +192,9 @@ namespace {
 
     /* ---------- telas: [arquivo => [view, rota atual, dados, flash, old, erros]] ---------- */
     $telas = [
-        'home' => ['home', 'home', ['totais' => ['Clientes' => 3, 'Aparelhos' => 3, 'Serviços' => 3, 'Técnicos' => 2, 'Ordens de serviço' => 4]]],
+        'home' => ['home', 'home', ['totais' => ['clientes' => 3, 'aparelhos' => 3, 'servicos' => 3, 'tecnicos' => 2], 'porStatus' => collect(['aberta' => 1, 'em_andamento' => 1, 'concluida' => 1, 'cancelada' => 1]), 'totalOrdens' => 4, 'ultimas' => collect($ordens), 'ultima' => $os1]],
+        'home-vazio' => ['home', 'home', ['totais' => ['clientes' => 0, 'aparelhos' => 0, 'servicos' => 0, 'tecnicos' => 0], 'porStatus' => collect(), 'totalOrdens' => 0, 'ultimas' => collect(), 'ultima' => null]],
+        'home-concluida' => ['home', 'home', ['totais' => ['clientes' => 3, 'aparelhos' => 3, 'servicos' => 3, 'tecnicos' => 2], 'porStatus' => collect(['concluida' => 1]), 'totalOrdens' => 1, 'ultimas' => collect([$os3]), 'ultima' => $os3]],
         'clientes-index' => ['clientes.index', 'clientes.index', ['clientes' => new FakePage($clientes), 'busca' => null], ['sucesso' => 'Cliente cadastrado com sucesso!']],
         'clientes-form' => ['clientes.form', 'clientes.create', ['cliente' => $novo(['nome' => null, 'cpf' => null, 'telefone' => null, 'email' => null, 'endereco' => null])], [], ['nome' => '', 'cpf' => '111.111.111-11', 'email' => 'joao@'], ['nome' => ['O campo nome é obrigatório.'], 'cpf' => ['O valor do campo cpf já está sendo utilizado.'], 'email' => ['O campo email deve ser um endereço de e-mail válido.']]],
         'aparelhos-index' => ['aparelhos.index', 'aparelhos.index', ['aparelhos' => new FakePage($aparelhos), 'busca' => null]],
