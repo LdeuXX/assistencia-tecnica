@@ -10,10 +10,10 @@ Trabalho em grupo de Laravel. Sistema para controlar clientes, aparelhos (celula
 
 | Integrante | Responsabilidade | Branch |
 |---|---|---|
-| Eduardo | Base do projeto, layout, seeders e **CRUD de Clientes** (já pronto, serve de modelo) | `feature/clientes` |
+| Eduardo | Base do projeto, layout, seeders e **CRUD de Clientes** (já pronto, serve de modelo) | `master` |
 | Cristiano | **CRUD de Aparelhos** | `feature/aparelhos` |
 | Inacio | **CRUD de Serviços** e **CRUD de Técnicos** | `feature/servicos-tecnicos` |
-| Vinícius | **Ordens de Serviço** (funcionalidade principal) | `feature/ordens-servico` |
+| Vinícius | **Ordens de Serviço** (funcionalidade principal) | `feature/ordem-servico` |
 
 ## O que já vem pronto
 
@@ -82,31 +82,31 @@ Se mudarem as migrations ou os models, avise no grupo antes.
 ## Checklist de cada integrante
 
 **Cristiano (Aparelhos)**
-- [ ] `AparelhoController` completo (index, create, store, edit, update, destroy)
-- [ ] Views `aparelhos/index` e `aparelhos/form`
-- [ ] Select de cliente e de tipo no formulário, nome do cliente na lista
-- [ ] Bloqueio ao excluir aparelho que tem ordens de serviço
-- [ ] Descomentar a rota de aparelhos
+- [x] `AparelhoController` completo (index, create, store, edit, update, destroy)
+- [x] Views `aparelhos/index` e `aparelhos/form`
+- [x] Select de cliente e de tipo no formulário, nome do cliente na lista
+- [x] Bloqueio ao excluir aparelho que tem ordens de serviço
+- [x] Descomentar a rota de aparelhos
 
 **Inacio (Serviços e Técnicos)**
-- [ ] `ServicoController` e `TecnicoController` completos
-- [ ] Views `servicos/*` e `tecnicos/*`
-- [ ] Preço formatado em reais na lista de serviços
-- [ ] Bloqueio ao excluir registros que têm ordens de serviço
-- [ ] Descomentar as rotas de serviços e técnicos
+- [x] `ServicoController` e `TecnicoController` completos
+- [x] Views `servicos/*` e `tecnicos/*`
+- [x] Preço formatado em reais na lista de serviços
+- [x] Bloqueio ao excluir registros que têm ordens de serviço
+- [x] Descomentar as rotas de serviços e técnicos
 
 **Vinícius (Ordens de Serviço)**
-- [ ] `OrdemServicoController` completo (index, create, store, show, edit, update, destroy)
-- [ ] Views `ordens/index`, `ordens/form` e `ordens/show`
-- [ ] Formulário com itens (serviço + quantidade) e gravação na tabela pivô
-- [ ] Valor total da OS e status exibidos
-- [ ] Aparelho conferido contra o cliente escolhido
-- [ ] Descomentar a rota de ordens
+- [x] `OrdemServicoController` completo (index, create, store, show, edit, update, destroy)
+- [x] Views `ordens/index`, `ordens/form` e `ordens/show`
+- [x] Formulário com itens (serviço + quantidade) e gravação na tabela pivô
+- [x] Valor total da OS e status exibidos
+- [x] Aparelho conferido contra o cliente escolhido
+- [x] Descomentar a rota de ordens
 
 **Eduardo (base e Clientes)**
-- [ ] Repositório, esqueleto, migrations, models e seeders
-- [ ] CRUD de Clientes
-- [ ] Revisar os Pull Requests dos colegas e testar tudo junto no final
+- [x] Repositório, esqueleto, migrations, models e seeders
+- [x] CRUD de Clientes
+- [x] Revisar os Pull Requests dos colegas e testar tudo junto no final
 
 ## Para a apresentação
 
