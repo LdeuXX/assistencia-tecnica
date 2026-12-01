@@ -1,47 +1,57 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('titulo', 'Início') - Assistência Técnica</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="color-scheme" content="dark">
+    <title>@yield('titulo', 'Início') - Bancada</title>
+
+    {{-- Fontes e Bootstrap ficam em public/ (sem CDN). O ?v= força o navegador a recarregar o CSS quando ele muda. --}}
+    <link rel="preload" href="{{ asset('fonts/bricolage-grotesque-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/onest-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/bancada.css') }}?v={{ filemtime(public_path('css/bancada.css')) }}" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('home') }}">📱 Assistência Técnica</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav">
-                {{-- O link só aparece quando a rota existe, ou seja, depois que o CRUD é ligado em routes/web.php --}}
-                @foreach (['clientes' => 'Clientes', 'aparelhos' => 'Aparelhos', 'servicos' => 'Serviços', 'tecnicos' => 'Técnicos', 'ordens' => 'Ordens de Serviço'] as $rota => $rotulo)
-                    @if (Route::has($rota . '.index'))
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs($rota . '.*') ? 'active' : '' }}"
-                               href="{{ route($rota . '.index') }}">{{ $rotulo }}</a>
-                        </li>
-                    @endif
-                @endforeach
-            </ul>
+<a class="bn-skip visually-hidden-focusable" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="bn-nav">
+    <nav class="bn-nav__bar" aria-label="Principal">
+        <a class="bn-brand" href="{{ route('home') }}"><span class="bn-mark" aria-hidden="true"></span>Bancada</a>
+
+        <div class="bn-links">
+            {{-- O link só aparece quando a rota existe, ou seja, depois que o CRUD é ligado em routes/web.php --}}
+            @foreach (['clientes' => 'Clientes', 'aparelhos' => 'Aparelhos', 'servicos' => 'Serviços', 'tecnicos' => 'Técnicos', 'ordens' => 'Ordens'] as $rota => $rotulo)
+                @if (Route::has($rota . '.index'))
+                    <a class="bn-link {{ request()->routeIs($rota . '.*') ? 'active' : '' }}"
+                       href="{{ route($rota . '.index') }}"
+                       @if (request()->routeIs($rota . '.*')) aria-current="page" @endif>{{ $rotulo }}</a>
+                @endif
+            @endforeach
         </div>
-    </div>
-</nav>
 
-<main class="container pb-5">
+        @if (Route::has('ordens.create'))
+            <a class="btn btn-primary btn-sm" href="{{ route('ordens.create') }}">
+                <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Nova ordem
+            </a>
+        @endif
+    </nav>
+</header>
+
+<main class="bn-main" id="conteudo">
     @if (session('sucesso'))
-        <div class="alert alert-success">{{ session('sucesso') }}</div>
+        <div class="alert alert-success" role="status">{{ session('sucesso') }}</div>
     @endif
     @if (session('erro'))
-        <div class="alert alert-danger">{{ session('erro') }}</div>
+        <div class="alert alert-danger" role="alert">{{ session('erro') }}</div>
     @endif
 
     @yield('conteudo')
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 @stack('scripts')
 </body>
 </html>

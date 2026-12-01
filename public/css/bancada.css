@@ -118,7 +118,19 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .tnum { font-variant-numeric: tabular-nums; }
 .muted { color: var(--bn-muted); }
 
-.visually-hidden-focusable:focus { z-index: 100; }
+/* link "Ir para o conteúdo": só aparece quando recebe foco pelo teclado */
+.bn-skip:focus {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    padding: .55rem 1.1rem;
+    border-radius: var(--bn-r-pill);
+    background: var(--bn-text);
+    color: #0B0C10;
+    font-weight: 500;
+    text-decoration: none;
+}
 
 /* ---------- Layout ---------- */
 .bn-main {
@@ -410,6 +422,37 @@ fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
 .chip--cancelada::before { box-shadow: none; }
 .chip--plain::before { display: none; }
 .chip--plain { padding-left: .7rem; color: var(--bn-muted); }
+
+/* ---------- Compatibilidade: badges antigos viram chips LED ----------
+   As views de Ordens ainda usam <span class="badge text-bg-*">.
+   Este bloco some na Parte 5, quando elas passam a usar .chip. */
+.badge {
+    --led: var(--bn-cancelada);
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .25rem .7rem .25rem .55rem;
+    border: 1px solid var(--bn-line-strong);
+    border-radius: var(--bn-r-pill);
+    background-color: rgba(255, 255, 255, .03) !important;
+    color: var(--bn-text) !important;
+    font-size: .8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+.badge::before {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--led);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--led) 22%, transparent), 0 0 10px var(--led);
+}
+.badge.text-bg-primary { --led: var(--bn-aberta); }
+.badge.text-bg-warning { --led: var(--bn-andamento); }
+.badge.text-bg-success { --led: var(--bn-concluida); }
+.badge.text-bg-secondary { --led: var(--bn-cancelada); color: var(--bn-muted) !important; }
+.badge.text-bg-secondary::before { box-shadow: none; }
 
 /* ---------- Alertas (mensagens do sistema) ---------- */
 .alert {
@@ -761,3 +804,7 @@ fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
     .rows li > :nth-child(4) { grid-column: 2; grid-row: 2; }
     .table > :not(caption) > * > * { padding: .8rem .9rem; }
 }
+
+/* Parte 1: valores e ações não quebram linha dentro da tabela */
+.table td.text-end, .table td:last-child { white-space: nowrap; }
+.table td:last-child form { display: inline; }
