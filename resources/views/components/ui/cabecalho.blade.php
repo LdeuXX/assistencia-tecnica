@@ -3,7 +3,7 @@
     Uso: <x-ui.cabecalho titulo="Clientes" :total="$clientes->total()" singular="cliente" plural="clientes"
                          :busca="$busca" rota-novo="clientes.create" rotulo-novo="Novo cliente" />
 --}}
-@props(['titulo', 'total' => null, 'singular' => 'item', 'plural' => 'itens', 'busca' => null, 'rotaNovo' => null, 'rotuloNovo' => 'Novo'])
+@props(['titulo', 'total' => null, 'singular' => 'item', 'plural' => 'itens', 'busca' => null, 'rotaNovo' => null, 'rotuloNovo' => 'Novo', 'feminino' => false])
 
 <div class="bn-head">
     <div>
@@ -13,7 +13,7 @@
                 @if ($busca)
                     {{ $total }} {{ $total === 1 ? 'resultado' : 'resultados' }} para “{{ $busca }}”.
                 @else
-                    {{ $total }} {{ $total === 1 ? $singular : $plural }} {{ $total === 1 ? 'cadastrado' : 'cadastrados' }}.
+                    {{ $total }} {{ $total === 1 ? $singular : $plural }} {{ $feminino ? ($total === 1 ? 'cadastrada' : 'cadastradas') : ($total === 1 ? 'cadastrado' : 'cadastrados') }}.
                 @endif
             </p>
         @endif
