@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Novo aparelho - Bancada</title>
+    <link rel="stylesheet" href="../../../public/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../public/css/bancada.css">
+</head>
+<body>
+
+<header class="bn-nav">
+    <nav class="bn-nav__bar" aria-label="Principal">
+        <a class="bn-brand" href="#"><span class="bn-mark" aria-hidden="true"></span>Bancada</a>
+        <div class="bn-links">
+            <a class="bn-link" href="#">Clientes</a>
+            <a class="bn-link active" href="#" aria-current="page">Aparelhos</a>
+            <a class="bn-link" href="#">Serviços</a>
+            <a class="bn-link" href="#">Técnicos</a>
+            <a class="bn-link" href="#">Ordens</a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#">
+            <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nova ordem
+        </a>
+    </nav>
+</header>
+
+<main class="bn-main">
+
+    <div class="bn-head">
+        <div>
+            <h1>Novo aparelho</h1>
+            <p>Cadastre o aparelho do cliente para poder abrir ordens de serviço.</p>
+        </div>
+    </div>
+
+    <div class="card" style="max-width: 760px;">
+        <div class="card-body">
+            <form method="POST" action="#" novalidate>
+
+                <fieldset class="bn-group">
+                    <h2>Dono do aparelho</h2>
+                    <label for="cliente_id" class="form-label">Cliente *</label>
+                    <select id="cliente_id" name="cliente_id" class="form-select">
+                        <option value="">Selecione o cliente</option>
+                        <option selected>Maria Souza</option>
+                        <option>João Silva</option>
+                        <option>Carlos Pereira</option>
+                    </select>
+                </fieldset>
+
+                <fieldset class="bn-group">
+                    <h2>Aparelho</h2>
+                    <div class="mb-3">
+                        <span class="form-label d-block" id="rotulo-tipo">Tipo *</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="rotulo-tipo">
+                            <input type="radio" name="tipo" id="tipo-celular" value="celular" checked><label for="tipo-celular">Celular</label>
+                            <input type="radio" name="tipo" id="tipo-tablet" value="tablet"><label for="tipo-tablet">Tablet</label>
+                            <input type="radio" name="tipo" id="tipo-notebook" value="notebook"><label for="tipo-notebook">Notebook</label>
+                            <input type="radio" name="tipo" id="tipo-outro" value="outro"><label for="tipo-outro">Outro</label>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="marca" class="form-label">Marca *</label>
+                            <input type="text" id="marca" name="marca" class="form-control" value="Samsung">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="modelo" class="form-label">Modelo *</label>
+                            <input type="text" id="modelo" name="modelo" class="form-control" value="Galaxy A54">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="bn-group">
+                    <h2>Identificação</h2>
+                    <p>O IMEI fica em Configurações, Sobre o telefone, ou discando *#06#.</p>
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label for="imei_serie" class="form-label">IMEI ou número de série</label>
+                            <input type="text" id="imei_serie" name="imei_serie" class="form-control mono is-invalid" value="490154203237518" aria-describedby="erro-imei">
+                            <div class="invalid-feedback" id="erro-imei">Já existe um aparelho com este IMEI ou número de série.</div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="cor" class="form-label">Cor</label>
+                            <input type="text" id="cor" name="cor" class="form-control" placeholder="Ex.: Preto">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="bn-actions">
+                    <button class="btn btn-primary">Salvar aparelho</button>
+                    <a href="#" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

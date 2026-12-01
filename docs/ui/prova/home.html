@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Início - Bancada</title>
+    <link rel="stylesheet" href="../../../public/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../public/css/bancada.css">
+</head>
+<body>
+
+<header class="bn-nav">
+    <nav class="bn-nav__bar" aria-label="Principal">
+        <a class="bn-brand" href="#"><span class="bn-mark" aria-hidden="true"></span>Bancada</a>
+        <div class="bn-links">
+            <a class="bn-link" href="#">Clientes</a>
+            <a class="bn-link" href="#">Aparelhos</a>
+            <a class="bn-link" href="#">Serviços</a>
+            <a class="bn-link" href="#">Técnicos</a>
+            <a class="bn-link" href="#">Ordens</a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#">
+            <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nova ordem
+        </a>
+    </nav>
+</header>
+
+<main class="bn-main">
+
+    <section class="bn-stage hero" aria-labelledby="titulo-home">
+        <div>
+            <h1 id="titulo-home">Cada aparelho, do balcão à entrega.</h1>
+            <p class="hero__lead">Cadastre o aparelho, abra a ordem de serviço e acompanhe o conserto até o cliente retirar.</p>
+            <div class="hero__actions">
+                <a class="btn btn-primary" href="#">Nova ordem</a>
+                <a class="btn btn-outline-secondary" href="#">Ver ordens</a>
+            </div>
+        </div>
+
+        <article class="ticket" aria-label="Última ordem de serviço">
+            <div class="ticket__top">
+                <div class="ticket__meta"><span class="mono">OS #12</span><span>27/11/2026</span></div>
+                <h2 class="ticket__device">iPhone 11</h2>
+                <p class="ticket__who">João Silva · <span class="mono">3569 3803 5643 809</span></p>
+                <ol class="steps" aria-label="Andamento">
+                    <li class="is-done" style="--n:0"><i></i>Aberta</li>
+                    <li class="is-now" style="--n:1"><i></i>Em andamento</li>
+                    <li><i></i>Concluída</li>
+                </ol>
+            </div>
+            <div class="ticket__bottom">
+                <ul class="ticket__lines">
+                    <li><span>Troca de tela</span><span class="mono tnum">R$ 350,00</span></li>
+                    <li><span>Troca de bateria</span><span class="mono tnum">R$ 120,00</span></li>
+                </ul>
+                <div class="ticket__total"><span>Total</span><strong>R$ 470,00</strong></div>
+                <p class="ticket__tech">Técnico: Pedro Almeida</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="bento" aria-label="Resumo">
+
+        <div class="tile tile--wide">
+            <span class="tile__label">Ordens de serviço</span>
+            <span class="tile__n">12</span>
+            <div class="dist" role="img" aria-label="3 abertas, 2 em andamento, 6 concluídas, 1 cancelada">
+                <span style="flex:3;--led:var(--bn-aberta)"></span>
+                <span style="flex:2;--led:var(--bn-andamento)"></span>
+                <span style="flex:6;--led:var(--bn-concluida)"></span>
+                <span style="flex:1;--led:var(--bn-cancelada)"></span>
+            </div>
+            <ul class="dist-legend">
+                <li style="--led:var(--bn-aberta)">3 abertas</li>
+                <li style="--led:var(--bn-andamento)">2 em andamento</li>
+                <li style="--led:var(--bn-concluida)">6 concluídas</li>
+                <li style="--led:var(--bn-cancelada)">1 cancelada</li>
+            </ul>
+        </div>
+
+        <div class="tile tile--link">
+            <a class="tile__label stretched-link" href="#">Clientes</a>
+            <span class="tile__n">8</span>
+            <div class="tile__foot">
+                <span>Ver todos</span>
+                <a class="tile__add" href="#" aria-label="Novo cliente"><svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+            </div>
+        </div>
+
+        <div class="tile tile--link">
+            <a class="tile__label stretched-link" href="#">Aparelhos</a>
+            <span class="tile__n">11</span>
+            <div class="tile__foot">
+                <span>Ver todos</span>
+                <a class="tile__add" href="#" aria-label="Novo aparelho"><svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+            </div>
+        </div>
+
+        <section class="panel" aria-labelledby="ultimas">
+            <div class="panel__head">
+                <h2 id="ultimas">Últimas ordens</h2>
+                <a class="btn btn-outline-secondary btn-sm" href="#">Ver todas</a>
+            </div>
+            <ul class="rows">
+                <li>
+                    <span class="mono">#12</span>
+                    <span><span class="bn-cell-main">iPhone 11</span><br><span class="bn-cell-sub">João Silva</span></span>
+                    <span class="chip chip--andamento">Em andamento</span>
+                    <span class="tnum">R$ 470,00</span>
+                </li>
+                <li>
+                    <span class="mono">#11</span>
+                    <span><span class="bn-cell-main">Galaxy A54</span><br><span class="bn-cell-sub">Maria Souza</span></span>
+                    <span class="chip chip--aberta">Aberta</span>
+                    <span class="tnum">R$ 80,00</span>
+                </li>
+                <li>
+                    <span class="mono">#10</span>
+                    <span><span class="bn-cell-main">Inspiron 15</span><br><span class="bn-cell-sub">Carlos Pereira</span></span>
+                    <span class="chip chip--concluida">Concluída</span>
+                    <span class="tnum">R$ 130,00</span>
+                </li>
+                <li>
+                    <span class="mono">#9</span>
+                    <span><span class="bn-cell-main">Moto G84</span><br><span class="bn-cell-sub">Ana Ribeiro</span></span>
+                    <span class="chip chip--concluida">Concluída</span>
+                    <span class="tnum">R$ 120,00</span>
+                </li>
+            </ul>
+        </section>
+
+        <div class="tile tile--side tile--link">
+            <a class="tile__label stretched-link" href="#">Serviços</a>
+            <span class="tile__n">6</span>
+            <div class="tile__foot">
+                <span>Ver todos</span>
+                <a class="tile__add" href="#" aria-label="Novo serviço"><svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+            </div>
+        </div>
+
+        <div class="tile tile--side tile--link">
+            <a class="tile__label stretched-link" href="#">Técnicos</a>
+            <span class="tile__n">3</span>
+            <div class="tile__foot">
+                <span>Ver todos</span>
+                <a class="tile__add" href="#" aria-label="Novo técnico"><svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+</body>
+</html>
