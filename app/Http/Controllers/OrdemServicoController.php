@@ -13,27 +13,16 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
- * TODO (Vinícius): Ordens de Serviço, a funcionalidade principal (3+ tabelas relacionadas).
+ * Ordens de Serviço: funcionalidade principal do sistema.
  *
- * Os Models e as migrations já estão prontos, com todos os relacionamentos:
- *  - OrdemServico belongsTo Cliente, Aparelho, Tecnico
- *  - OrdemServico belongsToMany Servico (pivô itens_ordem_servico, com quantidade e preco_unitario)
- *  - $ordem->valor_total e $ordem->status_texto já existem como atributos calculados
+ * Junta várias tabelas: ordens_servico, clientes, aparelhos, tecnicos e, pela
+ * tabela pivô itens_ordem_servico, os serviços (com quantidade e preço unitário).
  *
- * O que fazer:
- *  - index: lista com with(['cliente', 'aparelho', 'tecnico']), valor total e status OK
- *  - create/edit: formulário com selects de cliente, aparelho (do cliente escolhido) e técnico, OK
- *    status (OrdemServico::STATUS), data_entrada, data_conclusao, observacoes (defeito relatado)
- *    e uma lista de itens (serviço + quantidade). Pode ser com JavaScript para adicionar linhas.
- *  - store: validar (inclusive o array de itens), criar a OS e gravar os itens com
- *      $ordem->servicos()->attach($servicoId, ['quantidade' => $q, 'preco_unitario' => $servico->preco]); OK
- *    Use DB::transaction() para gravar a OS e os itens juntos.
- *  - update: atualizar a OS e refazer os itens (detach e attach, ou sync)
- *  - show: detalhes da OS com os itens e o valor total  OK
- *  - destroy: excluir a OS (os itens somem junto, por causa do cascadeOnDelete na migration) OK
- *  - Confira se o aparelho escolhido pertence ao cliente escolhido. OK
- *  - Crie as views em resources/views/ordens/ (index, form, show) OK
- *  - Depois, descomente a linha de ordens em routes/web.php OK
+ *  - store e update gravam a OS e os itens juntos, dentro de DB::transaction().
+ *  - O aparelho escolhido precisa pertencer ao cliente escolhido (Rule::exists com where).
+ *  - Ao editar, os itens que já estavam na OS mantêm o preço da época;
+ *    só os serviços novos usam o preço atual do cadastro.
+ *  - Os itens somem junto com a OS (cascadeOnDelete na migration).
  */
 class OrdemServicoController extends Controller
 {
