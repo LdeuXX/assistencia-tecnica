@@ -3,55 +3,49 @@
 @section('titulo', 'Técnicos')
 
 @section('conteudo')
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">Técnicos</h1>
-        <a href="{{ route('tecnicos.create') }}" class="btn btn-primary">Novo técnico</a>
-    </div>
+    <x-ui.cabecalho titulo="Técnicos" :total="$tecnicos->total()" singular="técnico" plural="técnicos"
+                    :busca="$busca" rota-novo="tecnicos.create" rotulo-novo="Novo técnico" />
 
-    <form method="GET" action="{{ route('tecnicos.index') }}" class="row g-2 mb-3">
-        <div class="col">
-            <input type="text" name="busca" value="{{ $busca }}" class="form-control" placeholder="Buscar por nome ou especialidade">
-        </div>
-        <div class="col-auto">
-            <button class="btn btn-outline-secondary">Buscar</button>
-        </div>
-    </form>
+    {{-- Busca por nome ou especialidade (GET /tecnicos?busca=...) --}}
+    <x-ui.busca :acao="route('tecnicos.index')" :valor="$busca" placeholder="Buscar por nome ou especialidade" />
 
-    <div class="card shadow-sm">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th>Nome</th>
-                        <th>Telefone</th>
-                        <th>Especialidade</th>
-                        <th class="text-end">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($tecnicos as $tecnico)
+    <div class="card">
+        @if ($tecnicos->isEmpty())
+            <x-ui.vazio item="técnico" :busca="$busca" rota-novo="tecnicos.create" rotulo-novo="Cadastrar o primeiro técnico" />
+        @else
+            {{-- table-stack: no celular cada linha vira um cartão (o rótulo vem do data-label) --}}
+            <div class="table-responsive">
+                <table class="table table-hover table-stack align-middle">
+                    <thead class="table-light">
                         <tr>
-                            <td>{{ $tecnico->nome }}</td>
-                            <td>{{ $tecnico->telefone }}</td>
-                            <td>{{ $tecnico->especialidade }}</td>
-                            <td class="text-end">
-                                <a href="{{ route('tecnicos.edit', $tecnico) }}" class="btn btn-sm btn-outline-primary">Editar</a>
-                                <form method="POST" action="{{ route('tecnicos.destroy', $tecnico) }}" class="d-inline"
-                                      onsubmit="return confirm('Excluir este técnico?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button class="btn btn-sm btn-outline-danger">Excluir</button>
-                                </form>
-                            </td>
+                            <th>Nome</th>
+                            <th>Telefone</th>
+                            <th>Especialidade</th>
+                            <th class="text-end">Ações</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="text-center text-muted py-4">Nenhum técnico encontrado.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+                    </thead>
+                    <tbody>
+                        @foreach ($tecnicos as $tecnico)
+                            <tr>
+                                <td class="bn-cell-main">{{ $tecnico->nome }}</td>
+                                <td data-label="Telefone">{{ $tecnico->telefone }}</td>
+                                <td data-label="Especialidade">{{ $tecnico->especialidade ?: '—' }}</td>
+                                <td class="text-end">
+                                    <a href="{{ route('tecnicos.edit', $tecnico) }}" class="btn btn-sm btn-outline-primary"
+                                       aria-label="Editar {{ $tecnico->nome }}">Editar</a>
+                                    <form method="POST" action="{{ route('tecnicos.destroy', $tecnico) }}" class="d-inline"
+                                          onsubmit="return confirm('Excluir este técnico?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-sm btn-outline-danger" aria-label="Excluir {{ $tecnico->nome }}">Excluir</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
     </div>
 
     <div class="mt-3">

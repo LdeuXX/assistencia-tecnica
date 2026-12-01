@@ -25,6 +25,9 @@ foreach (['array_find' => 'foreach ($a as $k => $v) { if ($f($v, $k)) return $v;
           'array_all' => 'foreach ($a as $k => $v) { if (!$f($v, $k)) return false; } return true;'] as $n => $corpo) {
     if (!function_exists($n)) { eval("function $n(array \$a, ?callable \$f = null) { $corpo }"); }
 }
+foreach (['mb_ucfirst' => 'return mb_strtoupper(mb_substr($s, 0, 1)) . mb_substr($s, 1);', 'mb_lcfirst' => 'return mb_strtolower(mb_substr($s, 0, 1)) . mb_substr($s, 1);'] as $n => $corpo) {
+    if (!function_exists($n)) { eval("function $n(string \$s) { $corpo }"); }
+}
 $psr = dirname($fw, 3);
 spl_autoload_register(function ($class) use ($psr) {
     foreach (['Psr\\Container\\' => 'container', 'Psr\\SimpleCache\\' => 'simple-cache', 'Psr\\Log\\' => 'log'] as $ns => $dir) {
@@ -86,7 +89,9 @@ namespace {
     }
     class FakePage implements IteratorAggregate, Countable
     {
-        public function __construct(public array $items) {}
+        public function __construct(public array $items, public ?int $total = null) {}
+        public function total(): int { return $this->total ?? count($this->items); }
+        public function isEmpty(): bool { return count($this->items) === 0; }
         public function getIterator(): Traversable { return new ArrayIterator($this->items); }
         public function count(): int { return count($this->items); }
         public function links($view = null)
@@ -139,6 +144,10 @@ namespace {
     Container::setInstance($container);
     $factory = new Factory($resolver, new FileViewFinder($files, [$root . '/resources/views']), new Dispatcher($container));
     $factory->setContainer($container);
+    $container->instance(\Illuminate\Contracts\View\Factory::class, $factory);
+    $container->instance('view', $factory);
+    $container->instance(\Illuminate\Contracts\Foundation\Application::class, new class { public function getNamespace() { return 'App\\'; } });
+    $container->instance('blade.compiler', $compiler);
 
     function obj(array $a) { return (object) $a; }
     function dt($s) { return new DateTimeImmutable($s); }
@@ -195,9 +204,13 @@ namespace {
         'home' => ['home', 'home', ['totais' => ['clientes' => 3, 'aparelhos' => 3, 'servicos' => 3, 'tecnicos' => 2], 'porStatus' => collect(['aberta' => 1, 'em_andamento' => 1, 'concluida' => 1, 'cancelada' => 1]), 'totalOrdens' => 4, 'ultimas' => collect($ordens), 'ultima' => $os1]],
         'home-vazio' => ['home', 'home', ['totais' => ['clientes' => 0, 'aparelhos' => 0, 'servicos' => 0, 'tecnicos' => 0], 'porStatus' => collect(), 'totalOrdens' => 0, 'ultimas' => collect(), 'ultima' => null]],
         'home-concluida' => ['home', 'home', ['totais' => ['clientes' => 3, 'aparelhos' => 3, 'servicos' => 3, 'tecnicos' => 2], 'porStatus' => collect(['concluida' => 1]), 'totalOrdens' => 1, 'ultimas' => collect([$os3]), 'ultima' => $os3]],
-        'clientes-index' => ['clientes.index', 'clientes.index', ['clientes' => new FakePage($clientes), 'busca' => null], ['sucesso' => 'Cliente cadastrado com sucesso!']],
+        'clientes-index' => ['clientes.index', 'clientes.index', ['clientes' => new FakePage($clientes, 8), 'busca' => null], ['sucesso' => 'Cliente cadastrado com sucesso!']],
+        'clientes-vazio' => ['clientes.index', 'clientes.index', ['clientes' => new FakePage([]), 'busca' => null]],
+        'clientes-busca' => ['clientes.index', 'clientes.index', ['clientes' => new FakePage([]), 'busca' => 'Zé']],
         'clientes-form' => ['clientes.form', 'clientes.create', ['cliente' => $novo(['nome' => null, 'cpf' => null, 'telefone' => null, 'email' => null, 'endereco' => null])], [], ['nome' => '', 'cpf' => '111.111.111-11', 'email' => 'joao@'], ['nome' => ['O campo nome é obrigatório.'], 'cpf' => ['O valor do campo cpf já está sendo utilizado.'], 'email' => ['O campo email deve ser um endereço de e-mail válido.']]],
-        'aparelhos-index' => ['aparelhos.index', 'aparelhos.index', ['aparelhos' => new FakePage($aparelhos), 'busca' => null]],
+        'aparelhos-index' => ['aparelhos.index', 'aparelhos.index', ['aparelhos' => new FakePage($aparelhos, 11), 'busca' => null]],
+        'aparelhos-busca' => ['aparelhos.index', 'aparelhos.index', ['aparelhos' => new FakePage([]), 'busca' => 'xiaomi']],
+        'servicos-vazio' => ['servicos.index', 'servicos.index', ['servicos' => new FakePage([]), 'busca' => null]],
         'aparelhos-form' => ['aparelhos.form', 'aparelhos.edit', ['aparelho' => $galaxy, 'clientes' => $clientes, 'tipos' => \App\Models\Aparelho::TIPOS]],
         'servicos-index' => ['servicos.index', 'servicos.index', ['servicos' => new FakePage($servicos), 'busca' => null], ['erro' => 'Não é possível excluir: o serviço está vinculado a uma ordem de serviço.']],
         'servicos-form' => ['servicos.form', 'servicos.edit', ['servico' => $tela]],
