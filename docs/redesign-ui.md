@@ -36,7 +36,7 @@ Documento de andamento. Quem retomar o trabalho (pessoa ou outro chat) lê este 
 ## Partes
 
 - [x] **0. Prova visual:** tokens, `bancada.css`, mocks de Home, lista e formulário (desktop e celular)
-- [ ] **1. Fundação:** `layouts/app.blade.php` com `bancada.css`, Bootstrap local, nav flutuante, alertas, rodapé. Todas as telas mudam de cara
+- [x] **1. Fundação:** `layouts/app.blade.php` com `bancada.css`, Bootstrap local, nav flutuante, alertas, skip link. Todas as telas mudam de cara (verificado com as views reais, 12 telas, 1440 e 390, sem overflow)
 - [ ] **2. Home:** hero com a etiqueta da última OS, blocos de resumo, últimas ordens (4 linhas). Precisa de pequenas consultas extras na rota `/`
 - [ ] **3. Listas:** Clientes, Aparelhos, Serviços, Técnicos. Componentes `<x-ui...>`, estados vazios, versão mobile em cartões (hoje a tabela rola na horizontal no celular)
 - [ ] **4. Formulários:** 4 formulários no padrão `.bn-group`, `.seg` para o tipo do aparelho
@@ -50,6 +50,17 @@ node docs/ui/shot.cjs <pasta-de-saida> [escala]
 ```
 
 Usa o Playwright (Chromium) do ambiente do Claude. Gera capturas de desktop (1440) e celular (390) das páginas em `docs/ui/prova/`. A pasta `docs/ui/` e este arquivo podem ser apagados antes da entrega final.
+
+### Prévia das views reais (sem Laravel instalado)
+
+```bash
+git clone --depth 1 https://github.com/laravel/framework.git fw
+for r in container simple-cache log; do git clone --depth 1 https://github.com/php-fig/$r.git $r; done   # na mesma pasta de fw
+FW=<pasta>/fw/src/Illuminate php docs/ui/preview/render.php <saida-html>
+node docs/ui/preview/shots.cjs <saida-html> <saida-png>
+```
+
+`render.php` compila os Blade de `resources/views` com o compilador do próprio framework e dados fictícios. Se uma view nova usar outro helper (`route`, `old`, `method_field`...), acrescente o stub no arquivo.
 
 ## Como retomar em um chat novo
 
