@@ -856,3 +856,4 @@ a.ticket--link:hover .ticket__device { color: #fff; }
     }
     .table-stack > tbody > tr > td:last-child { justify-content: flex-start; margin-top: .4rem; text-align: left; }
 }
+.bn-form { max-width: 760px; }

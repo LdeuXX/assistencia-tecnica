@@ -39,7 +39,7 @@ Documento de andamento. Quem retomar o trabalho (pessoa ou outro chat) lê este 
 - [x] **1. Fundação:** `layouts/app.blade.php` com `bancada.css`, Bootstrap local, nav flutuante, alertas, skip link. Todas as telas mudam de cara (verificado com as views reais, 12 telas, 1440 e 390, sem overflow)
 - [x] **2. Home:** hero com a etiqueta da última OS (clicável, 3 estados: em curso, concluída, cancelada, e vazio), bloco de ordens por status, resumo, últimas 4 ordens. A rota `/` ganhou 2 consultas (contagem por status e últimas 4 com relações)
 - [x] **3. Listas:** Clientes, Aparelhos, Serviços, Técnicos com os componentes `<x-ui.cabecalho>`, `<x-ui.busca>` e `<x-ui.vazio>` (`resources/views/components/ui/`), estado vazio e "nada encontrado", botão Limpar, e no celular cada linha vira cartão (`.table-stack` + `data-label`). Ordens (Parte 5) usa o mesmo padrão
-- [ ] **4. Formulários:** 4 formulários no padrão `.bn-group`, `.seg` para o tipo do aparelho
+- [x] **4. Formulários:** 4 formulários em seções `.bn-group`, componente `<x-ui.campo>` (rótulo, valor com old(), erro e ajuda ligados por aria), tipo do aparelho em controle segmentado (`.seg`) vindo de `Aparelho::TIPOS`, botões "Cadastrar X" / "Salvar alterações". Nomes dos campos e validação não mudam
 - [ ] **5. Ordens de Serviço:** lista com chips LED e filtro, detalhes em formato de ficha (`.ticket`), formulário com resumo e total ao vivo
 - [ ] **6. Acabamento:** responsivo (360, 768, 1280), foco e contraste, hambúrguer no celular, favicon, README, PR final
 

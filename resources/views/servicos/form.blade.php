@@ -3,9 +3,14 @@
 @section('titulo', $servico->exists ? 'Editar serviço' : 'Novo serviço')
 
 @section('conteudo')
-    <h1 class="h3 mb-3">{{ $servico->exists ? 'Editar serviço' : 'Novo serviço' }}</h1>
+    <div class="bn-head">
+        <div>
+            <h1>{{ $servico->exists ? 'Editar serviço' : 'Novo serviço' }}</h1>
+            <p>O que a assistência oferece e quanto cobra por isso.</p>
+        </div>
+    </div>
 
-    <div class="card shadow-sm">
+    <div class="card bn-form">
         <div class="card-body">
             <form method="POST"
                   action="{{ $servico->exists ? route('servicos.update', $servico) : route('servicos.store') }}">
@@ -14,33 +19,19 @@
                     @method('PUT')
                 @endif
 
-                <div class="row g-3">
-                    <div class="col-md-8">
-                        <label for="nome" class="form-label">Nome *</label>
-                        <input type="text" id="nome" name="nome"
-                               value="{{ old('nome', $servico->nome) }}"
-                               class="form-control @error('nome') is-invalid @enderror">
-                        @error('nome') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                <fieldset class="bn-group">
+                    <h2>Dados do serviço</h2>
+                    <div class="row g-3">
+                        <x-ui.campo nome="nome" rotulo="Nome" :valor="$servico->nome" obrigatorio coluna="col-md-8" />
+                        <x-ui.campo nome="preco" rotulo="Preço (R$)" tipo="number" :valor="$servico->preco" obrigatorio coluna="col-md-4"
+                                    step="0.01" min="0" inputmode="decimal" />
+                        <x-ui.campo nome="descricao" rotulo="Descrição" tipo="textarea" :valor="$servico->descricao"
+                                    ajuda="Aparece sob o nome do serviço na lista." />
                     </div>
+                </fieldset>
 
-                    <div class="col-md-4">
-                        <label for="preco" class="form-label">Preço (R$) *</label>
-                        <input type="number" step="0.01" min="0" id="preco" name="preco"
-                               value="{{ old('preco', $servico->preco) }}"
-                               class="form-control @error('preco') is-invalid @enderror">
-                        @error('preco') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-
-                    <div class="col-12">
-                        <label for="descricao" class="form-label">Descrição</label>
-                        <textarea id="descricao" name="descricao" rows="3"
-                                  class="form-control @error('descricao') is-invalid @enderror">{{ old('descricao', $servico->descricao) }}</textarea>
-                        @error('descricao') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-                </div>
-
-                <div class="mt-4">
-                    <button class="btn btn-primary">Salvar</button>
+                <div class="bn-actions">
+                    <button class="btn btn-primary">{{ $servico->exists ? 'Salvar alterações' : 'Cadastrar serviço' }}</button>
                     <a href="{{ route('servicos.index') }}" class="btn btn-outline-secondary">Cancelar</a>
                 </div>
             </form>
