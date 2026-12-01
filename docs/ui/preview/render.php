@@ -219,7 +219,12 @@ namespace {
         'servicos-form' => ['servicos.form', 'servicos.edit', ['servico' => $tela]],
         'tecnicos-index' => ['tecnicos.index', 'tecnicos.index', ['tecnicos' => new FakePage($tecnicos), 'busca' => null]],
         'tecnicos-form' => ['tecnicos.form', 'tecnicos.create', ['tecnico' => $novo(['nome' => null, 'telefone' => null, 'especialidade' => null])]],
-        'ordens-index' => ['ordens.index', 'ordens.index', ['ordens' => new FakePage($ordens), 'status' => null]],
+        'ordens-index' => ['ordens.index', 'ordens.index', ['ordens' => new FakePage($ordens, 23), 'status' => null]],
+        'ordens-filtro' => ['ordens.index', 'ordens.index', ['ordens' => new FakePage([]), 'status' => 'concluida']],
+        'ordens-vazio' => ['ordens.index', 'ordens.index', ['ordens' => new FakePage([]), 'status' => null]],
+        'ordens-show-concluida' => ['ordens.show', 'ordens.show', ['ordem' => $os3]],
+        'ordens-show-cancelada' => ['ordens.show', 'ordens.show', ['ordem' => $os4]],
+        'ordens-novo' => ['ordens.form', 'ordens.create', ['ordem' => $novo(['cliente_id' => null, 'aparelho_id' => null, 'tecnico_id' => null, 'status' => 'aberta', 'data_entrada' => dt('2026-12-01'), 'data_conclusao' => null, 'observacoes' => null, 'servicos' => collect()]), 'clientes' => collect($clientes), 'tecnicos' => collect($tecnicos), 'servicos' => collect($servicos), 'aparelhos' => $aparelhosJson], [], ['cliente_id' => '1', 'itens' => [['servico_id' => '', 'quantidade' => 1]]], ['aparelho_id' => ['O campo aparelho é obrigatório.'], 'itens.0.servico_id' => ['Escolha um serviço.']]],
         'ordens-show' => ['ordens.show', 'ordens.show', ['ordem' => $os1]],
         'ordens-form' => ['ordens.form', 'ordens.edit', ['ordem' => $os1, 'clientes' => collect($clientes), 'tecnicos' => collect($tecnicos), 'servicos' => collect($servicos), 'aparelhos' => $aparelhosJson]],
     ];

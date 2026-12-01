@@ -368,7 +368,8 @@ textarea.form-control { min-height: 5.5rem; }
 /* grupos do formulário */
 fieldset.bn-group { min-width: 0; margin: 0; padding: 1.6rem 0; border: 0; border-top: 1px solid var(--bn-line); }
 fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
-.bn-group > h2 { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+.bn-group > h2,
+.bn-group > .bn-group__head > h2 { margin: 0 0 1rem; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
 .bn-group > p { margin: -.6rem 0 1rem; color: var(--bn-muted); font-size: .875rem; }
 .bn-actions { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: 1.6rem; border-top: 1px solid var(--bn-line); }
 
@@ -422,37 +423,6 @@ fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
 .chip--cancelada::before { box-shadow: none; }
 .chip--plain::before { display: none; }
 .chip--plain { padding-left: .7rem; color: var(--bn-muted); }
-
-/* ---------- Compatibilidade: badges antigos viram chips LED ----------
-   As views de Ordens ainda usam <span class="badge text-bg-*">.
-   Este bloco some na Parte 5, quando elas passam a usar .chip. */
-.badge {
-    --led: var(--bn-cancelada);
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .25rem .7rem .25rem .55rem;
-    border: 1px solid var(--bn-line-strong);
-    border-radius: var(--bn-r-pill);
-    background-color: rgba(255, 255, 255, .03) !important;
-    color: var(--bn-text) !important;
-    font-size: .8125rem;
-    font-weight: 500;
-    letter-spacing: 0;
-}
-.badge::before {
-    content: "";
-    width: .5rem;
-    height: .5rem;
-    border-radius: 50%;
-    background: var(--led);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--led) 22%, transparent), 0 0 10px var(--led);
-}
-.badge.text-bg-primary { --led: var(--bn-aberta); }
-.badge.text-bg-warning { --led: var(--bn-andamento); }
-.badge.text-bg-success { --led: var(--bn-concluida); }
-.badge.text-bg-secondary { --led: var(--bn-cancelada); color: var(--bn-muted) !important; }
-.badge.text-bg-secondary::before { box-shadow: none; }
 
 /* ---------- Alertas (mensagens do sistema) ---------- */
 .alert {
@@ -857,3 +827,60 @@ a.ticket--link:hover .ticket__device { color: #fff; }
     .table-stack > tbody > tr > td:last-child { justify-content: flex-start; margin-top: .4rem; text-align: left; }
 }
 .bn-form { max-width: 760px; }
+
+/* Parte 5: Ordens de Serviço */
+.bn-filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.bn-filtro {
+    --led: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .95rem;
+    border: 1px solid var(--bn-line-strong);
+    border-radius: var(--bn-r-pill);
+    color: var(--bn-muted);
+    font-size: .875rem;
+    text-decoration: none;
+    transition: color .15s, border-color .15s, background-color .15s;
+}
+.bn-filtro:hover { color: var(--bn-text); border-color: rgba(255, 255, 255, .3); }
+.bn-filtro:focus-visible { outline: 2px solid var(--bn-accent); outline-offset: 2px; }
+.bn-filtro[aria-current="true"] { background: var(--bn-text); border-color: var(--bn-text); color: #0B0C10; }
+.bn-filtro--aberta { --led: var(--bn-aberta); }
+.bn-filtro--andamento { --led: var(--bn-andamento); }
+.bn-filtro--concluida { --led: var(--bn-concluida); }
+.bn-filtro--cancelada { --led: var(--bn-cancelada); }
+.bn-filtro[class*="--"]::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--led); }
+.table a.bn-cell-main { color: var(--bn-text); text-decoration: none; }
+.table a.bn-cell-main:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.ficha { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+.ficha .ticket { max-width: none; }
+.ficha__side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ficha__side .card-header { margin: 0; font-size: .8125rem; font-weight: 500; }
+.bn-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem 1.25rem; margin: 0; }
+.bn-dl dt { color: var(--bn-muted); font-size: .875rem; font-weight: 400; }
+.bn-dl dd { margin: 0; overflow-wrap: anywhere; }
+
+.bn-form--wide { max-width: 960px; }
+.bn-group__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.bn-group__head > h2 { margin: 0 !important; }
+.bn-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--bn-line);
+}
+.bn-total span { color: var(--bn-muted); font-size: .875rem; }
+.bn-total strong { font-family: var(--bn-font-display); font-size: 1.75rem; font-weight: 650; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 991.98px) {
+    .ficha { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+    .ficha__side { grid-template-columns: 1fr; }
+}
+.bn-group__head .btn { white-space: nowrap; }
