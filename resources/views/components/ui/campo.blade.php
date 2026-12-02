@@ -1,9 +1,4 @@
-{{--
-    Um campo de formulário: rótulo, entrada, ajuda e mensagem de erro de validação.
-    Preenche sozinho com old() (valor digitado antes do erro) ou com $valor (registro que está sendo editado).
-    Uso: <x-ui.campo nome="cpf" rotulo="CPF" :valor="$cliente->cpf" obrigatorio coluna="col-md-4" placeholder="000.000.000-00" />
-    Tipos: text (padrão), email, tel, number e textarea. Atributos extras (step, min, placeholder...) vão para o campo.
---}}
+{{-- Campo de formulário: rótulo, entrada, ajuda e erro. Valor = old() ou $valor. Atributos extras vão para o campo. --}}
 @props(['nome', 'rotulo', 'valor' => null, 'tipo' => 'text', 'obrigatorio' => false, 'ajuda' => null, 'coluna' => 'col-12', 'mono' => false])
 
 @php

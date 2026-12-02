@@ -51,7 +51,7 @@
 
                         <div class="col-md-4">
                             <label for="aparelho_id" class="form-label">Aparelho <span aria-hidden="true">*</span><span class="visually-hidden">(obrigatório)</span></label>
-                            {{-- As opções são preenchidas pelo JavaScript no fim da página, conforme o cliente escolhido --}}
+                            {{-- Opções preenchidas por JS conforme o cliente --}}
                             <select id="aparelho_id" name="aparelho_id"
                                     class="form-select @error('aparelho_id') is-invalid @enderror"
                                     @error('aparelho_id') aria-describedby="erro-aparelho_id" @enderror></select>
@@ -169,7 +169,7 @@
                         </div>
                     </template>
 
-                    {{-- Total que se atualiza sozinho (só para conferência; o valor gravado é calculado no servidor) --}}
+                    {{-- Só conferência; o valor gravado é calculado no servidor --}}
                     <div class="bn-total" aria-live="polite">
                         <span>Total estimado{{ $ordem->exists ? ' (preços atuais do cadastro)' : '' }}</span>
                         <strong id="total-estimado">R$ 0,00</strong>
@@ -221,7 +221,7 @@
     const modelo = document.getElementById('modelo-item').innerHTML;
     const totalEl = document.getElementById('total-estimado');
 
-    // Soma quantidade x preço (data-preco da opção escolhida) de cada linha.
+    // Soma quantidade x data-preco da opção escolhida em cada linha.
     function atualizarTotal() {
         let total = 0;
         lista.querySelectorAll('.linha-item').forEach(linha => {

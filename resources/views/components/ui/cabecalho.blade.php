@@ -1,8 +1,4 @@
-{{--
-    Cabeçalho de uma página de lista: título, quantidade e botão de criar.
-    Uso: <x-ui.cabecalho titulo="Clientes" :total="$clientes->total()" singular="cliente" plural="clientes"
-                         :busca="$busca" rota-novo="clientes.create" rotulo-novo="Novo cliente" />
---}}
+{{-- Cabeçalho das listas: título, contagem e botão de criar --}}
 @props(['titulo', 'total' => null, 'singular' => 'item', 'plural' => 'itens', 'busca' => null, 'rotaNovo' => null, 'rotuloNovo' => 'Novo', 'feminino' => false])
 
 <div class="bn-head">

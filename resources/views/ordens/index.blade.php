@@ -6,7 +6,7 @@
     <x-ui.cabecalho titulo="Ordens de Serviço" :total="$ordens->total()" singular="ordem" plural="ordens" feminino
                     rota-novo="ordens.create" rotulo-novo="Nova ordem" />
 
-    {{-- Filtro por status: cada pílula é um link para /ordens?status=... (o controller já entende esse parâmetro) --}}
+    {{-- Filtro: links para ?status=... --}}
     @php
         $classes = ['aberta' => 'aberta', 'em_andamento' => 'andamento', 'concluida' => 'concluida', 'cancelada' => 'cancelada'];
     @endphp
@@ -23,7 +23,6 @@
             <x-ui.vazio item="ordem de serviço" feminino :busca="$status ? (\App\Models\OrdemServico::STATUS[$status] ?? $status) : null"
                         rota-novo="ordens.create" rotulo-novo="Abrir a primeira ordem" />
         @else
-            {{-- table-stack: no celular cada linha vira um cartão (o rótulo vem do data-label) --}}
             <div class="table-responsive">
                 <table class="table table-hover table-stack align-middle">
                     <thead class="table-light">

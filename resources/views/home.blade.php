@@ -4,7 +4,7 @@
 
 @section('conteudo')
     @php
-        // Classe do chip e rótulos por status. Só a apresentação fica aqui; os dados vêm da rota.
+        // status do banco => classe do chip / legenda / etapa da etiqueta
         $chip = ['aberta' => 'aberta', 'em_andamento' => 'andamento', 'concluida' => 'concluida', 'cancelada' => 'cancelada'];
         $legenda = [
             'aberta' => ['aberta', 'abertas'],
@@ -30,7 +30,7 @@
             @php
                 $etapa = $etapas[$ultima->status] ?? null; // cancelada: nenhuma etapa acesa
                 $imei = $ultima->aparelho->imei_serie;
-                // IMEI (só dígitos) é mostrado em grupos de 4; número de série fica como foi digitado.
+                // IMEI (só dígitos) em grupos de 4; número de série como digitado.
                 $imeiTexto = $imei && ctype_digit($imei) ? trim(chunk_split($imei, 4, ' ')) : $imei;
                 $itens = $ultima->servicos->take(3);
                 $restantes = $ultima->servicos->count() - $itens->count();

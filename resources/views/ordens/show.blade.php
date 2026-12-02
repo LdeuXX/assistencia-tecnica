@@ -4,7 +4,7 @@
 
 @section('conteudo')
     @php
-        // Etapa atual da etiqueta: 0 aberta, 1 em andamento, 2 concluída. Cancelada não acende etapa.
+        // Etapa da etiqueta (0 aberta, 1 em andamento, 2 concluída); cancelada não acende nenhuma.
         $etapa = ['aberta' => 0, 'em_andamento' => 1, 'concluida' => 2][$ordem->status] ?? null;
         $dinheiro = fn ($valor) => 'R$ ' . number_format($valor, 2, ',', '.');
         $aparelho = $ordem->aparelho;
@@ -22,7 +22,6 @@
     </div>
 
     <div class="ficha">
-        {{-- A etiqueta: o resumo da ordem, do mesmo jeito que aparece na Home --}}
         <article class="ticket" aria-label="Etiqueta da ordem de serviço {{ $ordem->id }}">
             <div class="ticket__top">
                 <div class="ticket__meta">
@@ -43,7 +42,7 @@
                 @endif
             </div>
             <div class="ticket__bottom">
-                {{-- $servico->pivot traz os dados da tabela itens_ordem_servico --}}
+                {{-- pivot: dados de itens_ordem_servico --}}
                 @if ($ordem->servicos->isEmpty())
                     <p class="ticket__tech mt-0 mb-3">Nenhum serviço nesta ordem.</p>
                 @else
