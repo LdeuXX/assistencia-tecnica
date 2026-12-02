@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-{{-- Esta mesma view serve para cadastrar e editar. $aparelho->exists diz qual dos dois é. --}}
+{{-- Mesma view para criar e editar ($aparelho->exists) --}}
 @section('titulo', $aparelho->exists ? 'Editar aparelho' : 'Novo aparelho')
 
 @section('conteudo')
@@ -44,7 +44,6 @@
                     <h2>Aparelho</h2>
                     <div class="mb-3">
                         <span class="form-label d-block" id="rotulo-tipo">Tipo <span aria-hidden="true">*</span><span class="visually-hidden">(obrigatório)</span></span>
-                        {{-- Os 4 tipos vêm de Aparelho::TIPOS; cada um é um botão de rádio estilizado como controle segmentado --}}
                         <div class="seg" role="radiogroup" aria-labelledby="rotulo-tipo">
                             @foreach ($tipos as $chave => $rotulo)
                                 <input type="radio" name="tipo" id="tipo-{{ $chave }}" value="{{ $chave }}"

@@ -6,14 +6,12 @@
     <x-ui.cabecalho titulo="Serviços" :total="$servicos->total()" singular="serviço" plural="serviços"
                     :busca="$busca" rota-novo="servicos.create" rotulo-novo="Novo serviço" />
 
-    {{-- Busca por nome ou descrição (GET /servicos?busca=...) --}}
     <x-ui.busca :acao="route('servicos.index')" :valor="$busca" placeholder="Buscar por nome ou descrição" />
 
     <div class="card">
         @if ($servicos->isEmpty())
             <x-ui.vazio item="serviço" :busca="$busca" rota-novo="servicos.create" rotulo-novo="Cadastrar o primeiro serviço" />
         @else
-            {{-- table-stack: no celular cada linha vira um cartão (o rótulo vem do data-label) --}}
             <div class="table-responsive">
                 <table class="table table-hover table-stack align-middle">
                     <thead class="table-light">

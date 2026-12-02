@@ -1,11 +1,6 @@
-/* ==========================================================================
-   Bancada — tokens e componentes
-   Camada por cima do Bootstrap 5.3 (modo escuro). Sem build: só CSS puro.
-   Ordem do arquivo: fontes → tokens → Bootstrap → base → layout →
-   componentes → etiqueta da OS → bento → movimento → responsivo.
-   ========================================================================== */
+/* Bancada: tema escuro por cima do Bootstrap 5.3, em CSS puro (sem build). */
 
-/* ---------- Fontes (hospedadas no projeto, sem CDN) ---------- */
+/* ---------- Fontes locais ---------- */
 @font-face {
     font-family: "Bricolage Grotesque";
     src: url("../fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
@@ -118,7 +113,7 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .tnum { font-variant-numeric: tabular-nums; }
 .muted { color: var(--bn-muted); }
 
-/* link "Ir para o conteúdo": só aparece quando recebe foco pelo teclado */
+/* "Ir para o conteúdo": só aparece com foco do teclado */
 .bn-skip:focus {
     position: fixed;
     top: 12px;
@@ -322,7 +317,7 @@ a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     transition: border-color .15s, box-shadow .15s;
 }
 .form-control::placeholder { color: var(--bn-placeholder); }
-/* campo com texto monoespaçado (IMEI, série) mantém a mesma altura dos outros */
+/* IMEI e série em monoespaçado, com a mesma altura dos outros campos */
 .form-control.mono { font-size: .875rem; line-height: 1.66; }
 .form-control:hover,
 .form-select:hover { border-color: rgba(255, 255, 255, .26); }
@@ -505,9 +500,7 @@ fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
 .bn-empty { padding: 3.5rem 1rem; text-align: center; color: var(--bn-muted); }
 .bn-empty strong { display: block; margin-bottom: .25rem; color: var(--bn-text); font-family: var(--bn-font-display); font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
 
-/* ==========================================================================
-   Etiqueta da OS — o elemento de destaque do sistema
-   ========================================================================== */
+/* ---------- Etiqueta da OS ---------- */
 .ticket { width: 100%; max-width: 390px; color: var(--bn-text); }
 .ticket__top,
 .ticket__bottom {
@@ -616,9 +609,7 @@ fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
 }
 .ticket__tech { margin: .9rem 0 0; color: var(--bn-muted); font-size: .8125rem; }
 
-/* ==========================================================================
-   Home: hero e bento
-   ========================================================================== */
+/* ---------- Home: hero e blocos ---------- */
 .bn-stage { position: relative; isolation: isolate; }
 .bn-stage::before {
     content: "";
@@ -729,7 +720,7 @@ fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
 .rows .mono:first-child { color: var(--bn-muted); }
 .rows .tnum { text-align: right; }
 
-/* ---------- Movimento: um momento só (os LEDs da etiqueta acendem) ---------- */
+/* ---------- Movimento: os LEDs da etiqueta acendem ---------- */
 @keyframes led-on {
     from { border-color: var(--bn-line-strong); background: var(--bn-surface); box-shadow: none; }
 }
@@ -755,7 +746,7 @@ fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
     .bn-main { padding-top: 8rem; }
     .bn-nav__bar { flex-wrap: wrap; border-radius: 22px; padding: .5rem .5rem .35rem 1rem; }
     .bn-brand { margin-right: auto; }
-    /* o menu rola na horizontal; a máscara na ponta avisa que há mais itens */
+    /* sem JS: o menu rola na horizontal */
     .bn-links {
         order: 3;
         width: 100%;
@@ -775,11 +766,11 @@ fieldset.bn-group:first-of-type { padding-top: 0; border-top: 0; }
     .table > :not(caption) > * > * { padding: .8rem .9rem; }
 }
 
-/* Parte 1: valores e ações não quebram linha dentro da tabela */
+/* Valores e ações não quebram linha na tabela */
 .table td.text-end, .table td:last-child { white-space: nowrap; }
 .table td:last-child form { display: inline; }
 
-/* Parte 2: Home com dados reais */
+/* Home */
 a.ticket--link { display: block; text-decoration: none; color: var(--bn-text); }
 a.ticket--link:focus-visible { outline: 2px solid var(--bn-accent); outline-offset: 6px; border-radius: 24px; }
 a.ticket--link .ticket__device { transition: color .2s; }
@@ -790,7 +781,7 @@ a.ticket--link:hover .ticket__device { color: #fff; }
 .rows a.bn-cell-main:focus-visible { outline: 2px solid var(--bn-accent); outline-offset: -2px; border-radius: 8px; }
 @media (max-width: 991px) { .hero__empty { justify-self: start; } }
 
-/* Parte 3: listas. No celular a tabela vira uma pilha de cartões (rótulo vem do data-label) */
+/* Listas: no celular cada linha vira um cartão (rótulo vem do data-label) */
 .bn-empty a { color: var(--bn-accent-text, #8FB0FF); }
 @media (max-width: 767.98px) {
     .table-stack, .table-stack tbody { display: block; }
@@ -828,7 +819,7 @@ a.ticket--link:hover .ticket__device { color: #fff; }
 }
 .bn-form { max-width: 760px; }
 
-/* Parte 5: Ordens de Serviço */
+/* Ordens de Serviço */
 .bn-filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
 .bn-filtro {
     --led: transparent;
@@ -885,7 +876,7 @@ a.ticket--link:hover .ticket__device { color: #fff; }
 }
 .bn-group__head .btn { white-space: nowrap; }
 
-/* Parte 6: menu hambúrguer no celular (só com JavaScript; sem JS os links rolam na horizontal) */
+/* Menu hambúrguer no celular (só com JS; sem JS os links rolam na horizontal) */
 .bn-burger {
     display: none;
     align-items: center;
@@ -926,5 +917,5 @@ a.ticket--link:hover .ticket__device { color: #fff; }
 @media (max-width: 575.98px) {
     .js .bn-nav.is-open .bn-nav__bar { background: var(--bn-surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
-/* O brilho do hero só sai do container quando há folga na janela */
+/* O brilho do hero só sai do container quando há folga */
 @media (max-width: 1100px) { .bn-stage::before { right: 0; } }

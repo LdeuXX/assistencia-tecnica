@@ -13,11 +13,10 @@ return new class extends Migration
             $table->foreignId('cliente_id')->constrained('clientes')->restrictOnDelete();
             $table->foreignId('aparelho_id')->constrained('aparelhos')->restrictOnDelete();
             $table->foreignId('tecnico_id')->constrained('tecnicos')->restrictOnDelete();
-            // Valores usados: aberta, em_andamento, concluida, cancelada
+            // aberta, em_andamento, concluida, cancelada
             $table->string('status', 20)->default('aberta');
             $table->date('data_entrada');
             $table->date('data_conclusao')->nullable();
-            // Aqui entra o defeito relatado pelo cliente e observações do técnico.
             $table->text('observacoes')->nullable();
             $table->timestamps();
         });

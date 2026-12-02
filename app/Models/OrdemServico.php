@@ -20,7 +20,7 @@ class OrdemServico extends Model
         'data_conclusao' => 'date',
     ];
 
-    // Status possíveis (chave gravada no banco => texto exibido na tela).
+    // chave do banco => texto da tela
     public const STATUS = [
         'aberta' => 'Aberta',
         'em_andamento' => 'Em andamento',
@@ -43,9 +43,7 @@ class OrdemServico extends Model
         return $this->belongsTo(Tecnico::class);
     }
 
-    // Serviços da OS, pela tabela pivô itens_ordem_servico (relação N:N).
-    // Em cada serviço, o dado extra da pivô fica em $servico->pivot->quantidade
-    // e $servico->pivot->preco_unitario.
+    // N:N pela pivô itens_ordem_servico (quantidade e preco_unitario em $servico->pivot).
     public function servicos(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -56,7 +54,7 @@ class OrdemServico extends Model
         )->withPivot('quantidade', 'preco_unitario')->withTimestamps();
     }
 
-    // Uso: $ordem->valor_total (soma quantidade x preço unitário de cada item).
+    // Soma quantidade x preço unitário dos itens.
     public function getValorTotalAttribute(): float
     {
         return (float) $this->servicos->sum(
@@ -64,7 +62,6 @@ class OrdemServico extends Model
         );
     }
 
-    // Uso: $ordem->status_texto
     public function getStatusTextoAttribute(): string
     {
         return self::STATUS[$this->status] ?? $this->status;

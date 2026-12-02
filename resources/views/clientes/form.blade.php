@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-{{-- Esta mesma view serve para cadastrar e editar. $cliente->exists diz qual dos dois é. --}}
+{{-- Mesma view para criar e editar ($cliente->exists) --}}
 @section('titulo', $cliente->exists ? 'Editar cliente' : 'Novo cliente')
 
 @section('conteudo')

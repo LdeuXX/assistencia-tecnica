@@ -11,13 +11,11 @@ class Cliente extends Model
 
     protected $fillable = ['nome', 'cpf', 'telefone', 'email', 'endereco'];
 
-    // Um cliente tem vários aparelhos.
     public function aparelhos(): HasMany
     {
         return $this->hasMany(Aparelho::class);
     }
 
-    // Um cliente tem várias ordens de serviço.
     public function ordensServico(): HasMany
     {
         return $this->hasMany(OrdemServico::class);

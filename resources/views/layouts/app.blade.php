@@ -6,11 +6,11 @@
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0B0C10">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    {{-- Marca que o JavaScript está ativo: só então o menu vira hambúrguer no celular (sem JS, os links continuam visíveis) --}}
+    {{-- O hambúrguer só aparece com JS ativo --}}
     <script>document.documentElement.classList.add('js')</script>
     <title>@yield('titulo', 'Início') - Bancada</title>
 
-    {{-- Fontes e Bootstrap ficam em public/ (sem CDN). O ?v= força o navegador a recarregar o CSS quando ele muda. --}}
+    {{-- Assets locais; ?v= recarrega o CSS quando ele muda --}}
     <link rel="preload" href="{{ asset('fonts/bricolage-grotesque-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/onest-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
@@ -25,22 +25,17 @@
         <a class="bn-brand" href="{{ route('home') }}"><span class="bn-mark" aria-hidden="true"></span>Bancada</a>
 
         <div class="bn-links" id="bn-links">
-            {{-- O link só aparece quando a rota existe, ou seja, depois que o CRUD é ligado em routes/web.php --}}
             @foreach (['clientes' => 'Clientes', 'aparelhos' => 'Aparelhos', 'servicos' => 'Serviços', 'tecnicos' => 'Técnicos', 'ordens' => 'Ordens'] as $rota => $rotulo)
-                @if (Route::has($rota . '.index'))
-                    <a class="bn-link {{ request()->routeIs($rota . '.*') ? 'active' : '' }}"
-                       href="{{ route($rota . '.index') }}"
-                       @if (request()->routeIs($rota . '.*')) aria-current="page" @endif>{{ $rotulo }}</a>
-                @endif
+                <a class="bn-link {{ request()->routeIs($rota . '.*') ? 'active' : '' }}"
+                   href="{{ route($rota . '.index') }}"
+                   @if (request()->routeIs($rota . '.*')) aria-current="page" @endif>{{ $rotulo }}</a>
             @endforeach
         </div>
 
-        @if (Route::has('ordens.create'))
-            <a class="btn btn-primary btn-sm" href="{{ route('ordens.create') }}">
-                <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                Nova ordem
-            </a>
-        @endif
+        <a class="btn btn-primary btn-sm" href="{{ route('ordens.create') }}">
+            <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nova ordem
+        </a>
 
         <button type="button" class="bn-burger" id="bn-burger" aria-expanded="false" aria-controls="bn-links" aria-label="Menu">
             <svg class="bn-ico" viewBox="0 0 24 24" aria-hidden="true"><path class="bn-burger__a" d="M4 8h16M4 16h16"/><path class="bn-burger__b" d="M6 6l12 12M18 6 6 18"/></svg>
@@ -61,7 +56,7 @@
 
 <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 <script>
-    // Menu do celular: o botão abre e fecha a lista de links; Esc também fecha.
+    // Menu do celular: o botão alterna a lista; Esc fecha.
     (function () {
         const nav = document.querySelector('.bn-nav');
         const botao = document.getElementById('bn-burger');

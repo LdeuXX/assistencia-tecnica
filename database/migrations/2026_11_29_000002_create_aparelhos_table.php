@@ -10,10 +10,9 @@ return new class extends Migration
     {
         Schema::create('aparelhos', function (Blueprint $table) {
             $table->id();
-            // Cada aparelho pertence a um cliente (relação 1:N).
-            // restrictOnDelete: o banco impede apagar um cliente que ainda tem aparelhos.
+            // restrictOnDelete: o banco impede apagar cliente que ainda tem aparelhos.
             $table->foreignId('cliente_id')->constrained('clientes')->restrictOnDelete();
-            // Valores usados: celular, tablet, notebook, outro
+            // celular, tablet, notebook, outro
             $table->string('tipo', 30)->default('celular');
             $table->string('marca', 60);
             $table->string('modelo', 60);

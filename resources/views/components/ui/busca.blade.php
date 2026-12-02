@@ -1,7 +1,4 @@
-{{--
-    Campo de busca das listas. Envia GET com ?busca=... para a própria lista.
-    Uso: <x-ui.busca :acao="route('clientes.index')" :valor="$busca" placeholder="Buscar por nome ou CPF" />
---}}
+{{-- Busca das listas (GET ?busca=...) --}}
 @props(['acao', 'valor' => null, 'placeholder' => 'Buscar'])
 
 <form class="bn-toolbar" method="GET" action="{{ $acao }}" role="search">
