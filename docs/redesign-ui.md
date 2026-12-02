@@ -2,7 +2,7 @@
 
 Documento de andamento. Quem retomar o trabalho (pessoa ou outro chat) lê este arquivo primeiro.
 
-- **Branch:** `ui-redesign` (nunca direto na `master`; a `master` é a entrega segura, marcada como `entrega-v1` quando o grupo criar a tag)
+- **Branch:** `ui-redesign` (PR aberto para a `master`; a `master` é a entrega segura, marcada como `entrega-v1` quando o grupo criar a tag)
 - **Escopo:** só views Blade e CSS. Controllers, models e migrations não mudam.
 - **Nome do sistema:** Bancada. **Tema:** só escuro.
 - **Referência:** estilo do framer.com (fundo escuro, título grande e apertado, cartões com borda fina, blocos "bento", navegação flutuante). Inspiração, sem copiar marca, textos ou imagens.
@@ -41,7 +41,7 @@ Documento de andamento. Quem retomar o trabalho (pessoa ou outro chat) lê este 
 - [x] **3. Listas:** Clientes, Aparelhos, Serviços, Técnicos com os componentes `<x-ui.cabecalho>`, `<x-ui.busca>` e `<x-ui.vazio>` (`resources/views/components/ui/`), estado vazio e "nada encontrado", botão Limpar, e no celular cada linha vira cartão (`.table-stack` + `data-label`). Ordens (Parte 5) usa o mesmo padrão
 - [x] **4. Formulários:** 4 formulários em seções `.bn-group`, componente `<x-ui.campo>` (rótulo, valor com old(), erro e ajuda ligados por aria), tipo do aparelho em controle segmentado (`.seg`) vindo de `Aparelho::TIPOS`, botões "Cadastrar X" / "Salvar alterações". Nomes dos campos e validação não mudam
 - [x] **5. Ordens de Serviço:** lista com filtro por status (pílulas que apontam para `?status=`), chips LED (`<x-ui.status>`), ficha em formato de etiqueta (`.ticket` + cartões laterais), formulário em seções com total estimado ao vivo (`data-preco` nas opções). Bloco de compatibilidade `.badge` removido do CSS
-- [ ] **6. Acabamento:** responsivo (360, 768, 1280), foco e contraste, hambúrguer no celular, favicon, README, PR final
+- [x] **6. Acabamento:** menu hambúrguer no celular (só com JS), favicon SVG, theme-color, README, checagem em 360/768/1280 sem overflow e com axe-core sem violações (telas da prévia)
 
 ## Como pré-visualizar
 
