@@ -6,12 +6,8 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Tabela intermediária (pivô) entre ordens_servico e servicos (relação N:N).
-     * Uma OS pode ter vários serviços, e um serviço pode estar em várias OS.
-     * Guardamos o preço no momento da OS, para o histórico não mudar
-     * se o preço do serviço for alterado depois.
-     */
+    // Pivô N:N entre ordens_servico e servicos. Guarda o preço da época (preco_unitario)
+    // para o histórico não mudar se o preço do serviço mudar depois.
     public function up(): void
     {
         Schema::create('itens_ordem_servico', function (Blueprint $table) {

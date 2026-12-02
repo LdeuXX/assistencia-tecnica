@@ -9,10 +9,7 @@ use App\Models\Servico;
 use App\Models\Tecnico;
 use Illuminate\Database\Seeder;
 
-/**
- * Dados de exemplo para testar o sistema.
- * Rodar com: php artisan migrate:fresh --seed
- */
+// Dados de exemplo (php artisan migrate:fresh --seed).
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
@@ -33,7 +30,6 @@ class DatabaseSeeder extends Seeder
         $pedro = Tecnico::create(['nome' => 'Pedro Almeida', 'telefone' => '(33) 98888-0001', 'especialidade' => 'Hardware e telas']);
         $ana = Tecnico::create(['nome' => 'Ana Ribeiro', 'telefone' => '(33) 98888-0002', 'especialidade' => 'Software e baterias']);
 
-        // Ordem de serviço 1: João, iPhone, com 2 serviços
         $os1 = OrdemServico::create([
             'cliente_id' => $joao->id, 'aparelho_id' => $iphone->id, 'tecnico_id' => $pedro->id,
             'status' => 'concluida', 'data_entrada' => '2026-11-20', 'data_conclusao' => '2026-11-21',
@@ -42,7 +38,6 @@ class DatabaseSeeder extends Seeder
         $os1->servicos()->attach($tela->id, ['quantidade' => 1, 'preco_unitario' => $tela->preco]);
         $os1->servicos()->attach($bateria->id, ['quantidade' => 1, 'preco_unitario' => $bateria->preco]);
 
-        // Ordem de serviço 2: Maria, Galaxy, ainda em andamento
         $os2 = OrdemServico::create([
             'cliente_id' => $maria->id, 'aparelho_id' => $galaxy->id, 'tecnico_id' => $ana->id,
             'status' => 'em_andamento', 'data_entrada' => '2026-11-27',

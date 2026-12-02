@@ -1,7 +1,4 @@
-{{--
-    Estado vazio de uma lista: explica o que houve e o que fazer.
-    Uso: <x-ui.vazio item="cliente" :busca="$busca" rota-novo="clientes.create" rotulo-novo="Cadastrar o primeiro cliente" />
---}}
+{{-- Estado vazio das listas (sem registros ou busca sem resultado) --}}
 @props(['item' => 'item', 'busca' => null, 'rotaNovo' => null, 'rotuloNovo' => 'Cadastrar', 'feminino' => false])
 
 <div class="bn-empty">

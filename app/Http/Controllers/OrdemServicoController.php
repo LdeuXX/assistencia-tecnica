@@ -13,16 +13,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
- * Ordens de Serviço: funcionalidade principal do sistema.
- *
- * Junta várias tabelas: ordens_servico, clientes, aparelhos, tecnicos e, pela
- * tabela pivô itens_ordem_servico, os serviços (com quantidade e preço unitário).
- *
- *  - store e update gravam a OS e os itens juntos, dentro de DB::transaction().
- *  - O aparelho escolhido precisa pertencer ao cliente escolhido (Rule::exists com where).
- *  - Ao editar, os itens que já estavam na OS mantêm o preço da época;
- *    só os serviços novos usam o preço atual do cadastro.
- *  - Os itens somem junto com a OS (cascadeOnDelete na migration).
+ * Ordens de Serviço: junta clientes, aparelhos, técnicos e serviços (pivô itens_ordem_servico).
+ * store/update gravam a OS e os itens numa transação; o aparelho deve pertencer ao cliente.
  */
 class OrdemServicoController extends Controller
 {
@@ -162,6 +154,7 @@ class OrdemServicoController extends Controller
         ];
     }
 
+    // Soma serviços repetidos; itens que já estavam na OS mantêm o preço da época.
     private function montarItens(array $itens, ?OrdemServico $ordem = null): array{
         $quantidades = [];
         foreach ($itens as $item) {

@@ -11,7 +11,6 @@ class Servico extends Model
 
     protected $fillable = ['nome', 'descricao', 'preco'];
 
-    // Um serviço pode aparecer em várias ordens de serviço (tabela pivô itens_ordem_servico).
     public function ordensServico(): BelongsToMany
     {
         return $this->belongsToMany(

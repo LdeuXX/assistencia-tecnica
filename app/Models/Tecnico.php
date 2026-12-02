@@ -11,7 +11,6 @@ class Tecnico extends Model
 
     protected $fillable = ['nome', 'telefone', 'especialidade'];
 
-    // Um técnico é responsável por várias ordens de serviço.
     public function ordensServico(): HasMany
     {
         return $this->hasMany(OrdemServico::class);

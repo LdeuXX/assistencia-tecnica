@@ -13,11 +13,10 @@ class AparelhoController extends Controller
     {
         $busca = $request->input('busca');
 
-        // with('cliente') carrega os clientes de uma vez só
-        // (evita uma consulta extra por linha da tabela).
+        // with('cliente') evita uma consulta por linha (N+1).
         $aparelhos = Aparelho::with('cliente')
             ->when($busca, function ($query) use ($busca) {
-                // O where com função agrupa os "or" entre parênteses.
+                // Agrupa os "or" entre parênteses.
                 $query->where(function ($q) use ($busca) {
                     $q->where('marca', 'like', "%{$busca}%")
                       ->orWhere('modelo', 'like', "%{$busca}%")
@@ -67,7 +66,7 @@ class AparelhoController extends Controller
 
     public function destroy(Aparelho $aparelho)
     {
-        // Bloqueia a exclusão se o aparelho já tem ordens de serviço.
+        // Bloqueia a exclusão se houver ordens vinculadas.
         if ($aparelho->ordensServico()->exists()) {
             return redirect()->route('aparelhos.index')
                 ->with('erro', 'Não é possível excluir: o aparelho possui ordens de serviço.');
@@ -79,7 +78,6 @@ class AparelhoController extends Controller
             ->with('sucesso', 'Aparelho excluído com sucesso!');
     }
 
-    // Dados que o formulário precisa: o aparelho, os clientes e os tipos.
     private function dadosDoFormulario(Aparelho $aparelho): array
     {
         return [
@@ -89,8 +87,7 @@ class AparelhoController extends Controller
         ];
     }
 
-    // Ao editar, o IMEI do próprio aparelho é ignorado no "unique",
-    // senão daria conflito dele consigo mesmo.
+    // No update, o próprio IMEI/série é ignorado na regra unique.
     private function regras(?int $id = null): array
     {
         return [

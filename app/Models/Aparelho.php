@@ -12,7 +12,7 @@ class Aparelho extends Model
 
     protected $fillable = ['cliente_id', 'tipo', 'marca', 'modelo', 'imei_serie', 'cor'];
 
-    // Tipos possíveis (chave gravada no banco => texto exibido na tela).
+    // chave do banco => texto da tela
     public const TIPOS = [
         'celular' => 'Celular',
         'tablet' => 'Tablet',
@@ -20,13 +20,11 @@ class Aparelho extends Model
         'outro' => 'Outro',
     ];
 
-    // Um aparelho pertence a um cliente.
     public function cliente(): BelongsTo
     {
         return $this->belongsTo(Cliente::class);
     }
 
-    // Um aparelho pode ter várias ordens de serviço ao longo do tempo.
     public function ordensServico(): HasMany
     {
         return $this->hasMany(OrdemServico::class);
