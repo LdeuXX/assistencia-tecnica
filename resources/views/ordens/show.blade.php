@@ -4,102 +4,108 @@
 
 @section('conteudo')
     @php
-        $cor = match ($ordem->status) {
-            'aberta' => 'primary',
-            'em_andamento' => 'warning',
-            'concluida' => 'success',
-            'cancelada' => 'secondary',
-            default => 'light',
-        };
+        // Etapa atual da etiqueta: 0 aberta, 1 em andamento, 2 concluída. Cancelada não acende etapa.
+        $etapa = ['aberta' => 0, 'em_andamento' => 1, 'concluida' => 2][$ordem->status] ?? null;
+        $dinheiro = fn ($valor) => 'R$ ' . number_format($valor, 2, ',', '.');
+        $aparelho = $ordem->aparelho;
     @endphp
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1 class="h3 mb-0">
-            Ordem de serviço #{{ $ordem->id }}
-            <span class="badge text-bg-{{ $cor }}">{{ $ordem->status_texto }}</span>
-        </h1>
+    <div class="bn-head">
         <div>
+            <h1>Ordem de serviço #{{ $ordem->id }}</h1>
+            <p><x-ui.status :status="$ordem->status" :texto="$ordem->status_texto" /></p>
+        </div>
+        <div class="d-flex gap-2">
             <a href="{{ route('ordens.edit', $ordem) }}" class="btn btn-primary">Editar</a>
             <a href="{{ route('ordens.index') }}" class="btn btn-outline-secondary">Voltar</a>
         </div>
     </div>
 
-    <div class="row g-3 mb-3">
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-header">Cliente</div>
-                <div class="card-body">
-                    <div class="fw-semibold">{{ $ordem->cliente->nome }}</div>
-                    <div>CPF: {{ $ordem->cliente->cpf }}</div>
-                    <div>Telefone: {{ $ordem->cliente->telefone ?: '—' }}</div>
-                    <div>E-mail: {{ $ordem->cliente->email ?: '—' }}</div>
+    <div class="ficha">
+        {{-- A etiqueta: o resumo da ordem, do mesmo jeito que aparece na Home --}}
+        <article class="ticket" aria-label="Etiqueta da ordem de serviço {{ $ordem->id }}">
+            <div class="ticket__top">
+                <div class="ticket__meta">
+                    <span class="mono">OS #{{ $ordem->id }}</span>
+                    <span>{{ $ordem->data_entrada->format('d/m/Y') }}</span>
                 </div>
-            </div>
-        </div>
+                <h2 class="ticket__device">{{ $aparelho->marca }} {{ $aparelho->modelo }}</h2>
+                <p class="ticket__who">{{ $ordem->cliente->nome }}</p>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-header">Aparelho</div>
+                @if ($etapa === null)
+                    <p class="ticket__who mt-3"><x-ui.status :status="$ordem->status" :texto="$ordem->status_texto" /></p>
+                @else
+                    <ol class="steps" aria-label="Andamento: {{ $ordem->status_texto }}">
+                        @foreach (['Aberta', 'Em andamento', 'Concluída'] as $i => $nome)
+                            <li @class(['is-done' => $i < $etapa, 'is-now' => $i === $etapa]) style="--n:{{ $i }}"><i></i>{{ $nome }}</li>
+                        @endforeach
+                    </ol>
+                @endif
+            </div>
+            <div class="ticket__bottom">
+                {{-- $servico->pivot traz os dados da tabela itens_ordem_servico --}}
+                @if ($ordem->servicos->isEmpty())
+                    <p class="ticket__tech mt-0 mb-3">Nenhum serviço nesta ordem.</p>
+                @else
+                    <ul class="ticket__lines">
+                        @foreach ($ordem->servicos as $servico)
+                            <li>
+                                <span>
+                                    {{ $servico->nome }}
+                                    @if ($servico->pivot->quantidade > 1)
+                                        <br><span class="mono">{{ $servico->pivot->quantidade }} × {{ $dinheiro($servico->pivot->preco_unitario) }}</span>
+                                    @endif
+                                </span>
+                                <span class="mono tnum">{{ $dinheiro($servico->pivot->quantidade * $servico->pivot->preco_unitario) }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+                <div class="ticket__total"><span>Valor total</span><strong>{{ $dinheiro($ordem->valor_total) }}</strong></div>
+                <p class="ticket__tech">Técnico: {{ $ordem->tecnico->nome }}</p>
+            </div>
+        </article>
+
+        <div class="ficha__side">
+            <section class="card">
+                <h2 class="card-header">Cliente</h2>
                 <div class="card-body">
-                    <div class="fw-semibold">{{ $ordem->aparelho->marca }} {{ $ordem->aparelho->modelo }}</div>
-                    <div>Tipo: {{ \App\Models\Aparelho::TIPOS[$ordem->aparelho->tipo] ?? $ordem->aparelho->tipo }}</div>
-                    <div>Cor: {{ $ordem->aparelho->cor ?: '—' }}</div>
-                    <div>IMEI / série: {{ $ordem->aparelho->imei_serie ?: '—' }}</div>
+                    <p class="bn-cell-main mb-2">{{ $ordem->cliente->nome }}</p>
+                    <dl class="bn-dl">
+                        <dt>CPF</dt><dd>{{ $ordem->cliente->cpf }}</dd>
+                        <dt>Telefone</dt><dd>{{ $ordem->cliente->telefone ?: '—' }}</dd>
+                        <dt>E-mail</dt><dd>{{ $ordem->cliente->email ?: '—' }}</dd>
+                    </dl>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-header">Atendimento</div>
+            <section class="card">
+                <h2 class="card-header">Aparelho</h2>
                 <div class="card-body">
-                    <div>Técnico: <span class="fw-semibold">{{ $ordem->tecnico->nome }}</span></div>
-                    <div>Entrada: {{ $ordem->data_entrada->format('d/m/Y') }}</div>
-                    <div>Conclusão: {{ $ordem->data_conclusao?->format('d/m/Y') ?? '—' }}</div>
+                    <p class="bn-cell-main mb-2">{{ $aparelho->marca }} {{ $aparelho->modelo }}</p>
+                    <dl class="bn-dl">
+                        <dt>Tipo</dt><dd>{{ \App\Models\Aparelho::TIPOS[$aparelho->tipo] ?? $aparelho->tipo }}</dd>
+                        <dt>Cor</dt><dd>{{ $aparelho->cor ?: '—' }}</dd>
+                        <dt>IMEI / série</dt><dd class="mono">{{ $aparelho->imei_serie ?: '—' }}</dd>
+                    </dl>
                 </div>
-            </div>
-        </div>
-    </div>
+            </section>
 
-    <div class="card shadow-sm mb-3">
-        <div class="card-header">Defeito relatado / observações</div>
-        <div class="card-body">{!! nl2br(e($ordem->observacoes ?: 'Nenhuma observação.')) !!}</div>
-    </div>
+            <section class="card">
+                <h2 class="card-header">Atendimento</h2>
+                <div class="card-body">
+                    <dl class="bn-dl">
+                        <dt>Técnico</dt><dd>{{ $ordem->tecnico->nome }}</dd>
+                        <dt>Entrada</dt><dd>{{ $ordem->data_entrada->format('d/m/Y') }}</dd>
+                        <dt>Conclusão</dt><dd>{{ $ordem->data_conclusao?->format('d/m/Y') ?? '—' }}</dd>
+                    </dl>
+                </div>
+            </section>
 
-    <div class="card shadow-sm">
-        <div class="card-header">Serviços</div>
-        <div class="table-responsive">
-            <table class="table align-middle mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th>Serviço</th>
-                        <th class="text-end">Qtd.</th>
-                        <th class="text-end">Preço unitário</th>
-                        <th class="text-end">Subtotal</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {{-- $servico->pivot traz os dados da tabela itens_ordem_servico --}}
-                    @forelse ($ordem->servicos as $servico)
-                        <tr>
-                            <td>{{ $servico->nome }}</td>
-                            <td class="text-end">{{ $servico->pivot->quantidade }}</td>
-                            <td class="text-end">R$ {{ number_format($servico->pivot->preco_unitario, 2, ',', '.') }}</td>
-                            <td class="text-end">R$ {{ number_format($servico->pivot->quantidade * $servico->pivot->preco_unitario, 2, ',', '.') }}</td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="text-center text-muted py-4">Nenhum serviço nesta ordem.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-                <tfoot>
-                    <tr class="table-light">
-                        <th colspan="3" class="text-end">Valor total</th>
-                        <th class="text-end">R$ {{ number_format($ordem->valor_total, 2, ',', '.') }}</th>
-                    </tr>
-                </tfoot>
-            </table>
+            <section class="card">
+                <h2 class="card-header">Defeito relatado / observações</h2>
+                <div class="card-body">{!! nl2br(e($ordem->observacoes ?: 'Nenhuma observação.')) !!}</div>
+            </section>
         </div>
     </div>
 @endsection

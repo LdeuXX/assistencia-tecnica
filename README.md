@@ -4,7 +4,9 @@ Trabalho em grupo de Laravel. Sistema para controlar clientes, aparelhos (celula
 
 **Entrega: 01/12/2026**
 
-**Tecnologias:** Laravel, MySQL, Eloquent, Blade e Bootstrap 5 (via CDN).
+**Tecnologias:** Laravel, MySQL, Eloquent, Blade e Bootstrap 5 (arquivos locais em `public/vendor`, sem CDN).
+
+**Nome do sistema na interface:** Bancada (tema escuro).
 
 ## Integrantes e responsabilidades
 
@@ -15,14 +17,20 @@ Trabalho em grupo de Laravel. Sistema para controlar clientes, aparelhos (celula
 | Inacio | **CRUD de Serviços** e **CRUD de Técnicos** | `feature/servicos-tecnicos` |
 | Vinícius | **Ordens de Serviço** (funcionalidade principal) | `feature/ordem-servico` |
 
-## O que já vem pronto
+## O que o sistema faz
 
-- Migrations das 6 tabelas (com chaves estrangeiras)
-- Os 5 Models com todos os relacionamentos
-- Layout base (menu, mensagens de sucesso e erro) e página inicial
-- Seeders com dados de exemplo
-- CRUD de Clientes completo (controller + views): **leia o `ClienteController` antes de começar o seu**
-- Um controller para cada integrante, com comentários TODO explicando o que fazer
+- CRUD de **Clientes**, **Aparelhos**, **Serviços**, **Técnicos** e **Ordens de Serviço**, com busca, validação e paginação
+- **Ordem de Serviço** (funcionalidade principal): junta 6 tabelas, grava a OS e os itens numa transação (`DB::transaction`) e guarda o preço do serviço da época em cada item
+- Página inicial com a última OS em formato de etiqueta, contagem por status e as 4 últimas ordens
+- Migrations das 6 tabelas (com chaves estrangeiras), Models com todos os relacionamentos e seeders com dados de exemplo
+
+## Interface
+
+A interface usa Blade, Bootstrap 5 por baixo e um CSS próprio (`public/css/bancada.css`), sem build (ninguém precisa de Node). Fontes hospedadas em `public/fonts`.
+
+- Componentes Blade reutilizáveis em `resources/views/components/ui/`: `cabecalho`, `busca`, `vazio`, `campo` e `status`
+- Telas de lista viram cartões no celular; o menu vira hambúrguer em telas estreitas
+- Se mudar o CSS e o navegador não atualizar, o layout já força o recarregamento (`?v=` com a data do arquivo)
 
 ## Banco de dados
 

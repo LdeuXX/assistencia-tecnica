@@ -4,9 +4,14 @@
 @section('titulo', $cliente->exists ? 'Editar cliente' : 'Novo cliente')
 
 @section('conteudo')
-    <h1 class="h3 mb-3">{{ $cliente->exists ? 'Editar cliente' : 'Novo cliente' }}</h1>
+    <div class="bn-head">
+        <div>
+            <h1>{{ $cliente->exists ? 'Editar cliente' : 'Novo cliente' }}</h1>
+            <p>{{ $cliente->exists ? 'Atualize os dados de ' . $cliente->nome . '.' : 'Quem deixa o aparelho na bancada.' }}</p>
+        </div>
+    </div>
 
-    <div class="card shadow-sm">
+    <div class="card bn-form">
         <div class="card-body">
             <form method="POST"
                   action="{{ $cliente->exists ? route('clientes.update', $cliente) : route('clientes.store') }}">
@@ -15,50 +20,25 @@
                     @method('PUT')
                 @endif
 
-                <div class="row g-3">
-                    <div class="col-md-8">
-                        <label for="nome" class="form-label">Nome *</label>
-                        <input type="text" id="nome" name="nome"
-                               value="{{ old('nome', $cliente->nome) }}"
-                               class="form-control @error('nome') is-invalid @enderror">
-                        @error('nome') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                <fieldset class="bn-group">
+                    <h2>Identificação</h2>
+                    <div class="row g-3">
+                        <x-ui.campo nome="nome" rotulo="Nome" :valor="$cliente->nome" obrigatorio coluna="col-md-8" />
+                        <x-ui.campo nome="cpf" rotulo="CPF" :valor="$cliente->cpf" obrigatorio coluna="col-md-4" placeholder="000.000.000-00" />
                     </div>
+                </fieldset>
 
-                    <div class="col-md-4">
-                        <label for="cpf" class="form-label">CPF *</label>
-                        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00"
-                               value="{{ old('cpf', $cliente->cpf) }}"
-                               class="form-control @error('cpf') is-invalid @enderror">
-                        @error('cpf') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                <fieldset class="bn-group">
+                    <h2>Contato</h2>
+                    <div class="row g-3">
+                        <x-ui.campo nome="telefone" rotulo="Telefone" tipo="tel" :valor="$cliente->telefone" coluna="col-md-6" />
+                        <x-ui.campo nome="email" rotulo="E-mail" tipo="email" :valor="$cliente->email" coluna="col-md-6" />
+                        <x-ui.campo nome="endereco" rotulo="Endereço" :valor="$cliente->endereco" />
                     </div>
+                </fieldset>
 
-                    <div class="col-md-6">
-                        <label for="telefone" class="form-label">Telefone</label>
-                        <input type="text" id="telefone" name="telefone"
-                               value="{{ old('telefone', $cliente->telefone) }}"
-                               class="form-control @error('telefone') is-invalid @enderror">
-                        @error('telefone') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-
-                    <div class="col-md-6">
-                        <label for="email" class="form-label">E-mail</label>
-                        <input type="email" id="email" name="email"
-                               value="{{ old('email', $cliente->email) }}"
-                               class="form-control @error('email') is-invalid @enderror">
-                        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-
-                    <div class="col-12">
-                        <label for="endereco" class="form-label">Endereço</label>
-                        <input type="text" id="endereco" name="endereco"
-                               value="{{ old('endereco', $cliente->endereco) }}"
-                               class="form-control @error('endereco') is-invalid @enderror">
-                        @error('endereco') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                    </div>
-                </div>
-
-                <div class="mt-4">
-                    <button class="btn btn-primary">Salvar</button>
+                <div class="bn-actions">
+                    <button class="btn btn-primary">{{ $cliente->exists ? 'Salvar alterações' : 'Cadastrar cliente' }}</button>
                     <a href="{{ route('clientes.index') }}" class="btn btn-outline-secondary">Cancelar</a>
                 </div>
             </form>
